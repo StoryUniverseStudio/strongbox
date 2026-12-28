@@ -10,6 +10,13 @@ An adjustable iron-bound strongbox with a working lid, hinges, handles, hasp and
 | ![The hasp lifted off the lock](images/hasp.jpg) | ![Three sizes from the same file](images/sizes.jpg) |
 | ![Handle and corner irons](images/end.jpg) | ![Back and hinges](images/back.jpg) |
 
+![Pine and iron, oak and iron, and rosewood and brass](images/woods.jpg)
+
+| | |
+|---|---|
+| ![The pine chest](images/pine.jpg) | ![The rosewood chest](images/rosewood.jpg) |
+
+- **Three looks:** oak or pine with iron, and rosewood with brass
 - **One control object:** change the size, open the lid or lift the handles from one place
 - **Everything stays separate:** each board, strap and nail is its own object, so you can select, swap or remove it
 - **Real geometry:** grain, hammer marks, worn edges and dents are modelled, not painted on
@@ -18,7 +25,14 @@ An adjustable iron-bound strongbox with a working lid, hinges, handles, hasp and
 
 ## Quick start
 
-1. Download this repository, [wood-oak](https://github.com/StoryUniverseStudio/wood-oak) and [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) into the same folder, and keep the folder names. The box uses their textures, and shows up pink without them.
+1. Download this repository and the materials for the look you want into the same folder, and keep the folder names. The box shows up pink without them. [asset-format](https://github.com/StoryUniverseStudio/asset-format) has a tool that downloads them all.
+
+   | Look | Materials |
+   |---|---|
+   | Oak | [wood-oak](https://github.com/StoryUniverseStudio/wood-oak) and [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) |
+   | Pine | [wood-pine](https://github.com/StoryUniverseStudio/wood-pine) and [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) |
+   | Rosewood | [wood-rosewood](https://github.com/StoryUniverseStudio/wood-rosewood) and [brass](https://github.com/StoryUniverseStudio/brass) |
+
 2. Open one of the files below.
 
 | File | Use it for |
@@ -27,6 +41,10 @@ An adjustable iron-bound strongbox with a working lid, hinges, handles, hasp and
 | `Strongbox - Hero.blend` | A fixed 46 cm box for close-ups |
 | `Strongbox - Standard.blend` | The same box for normal shots |
 | `Strongbox - Background.blend` | The same box for backgrounds |
+| `Strongbox pine - ....blend` | The pine box, at the same three levels |
+| `Strongbox rosewood - ....blend` | The rosewood box, at the same three levels |
+
+**Keep the pine and rosewood files beside the oak ones.** They hold no shapes of their own. They use the ones in the oak files, with other materials. Blender may warn that the oak materials are missing. You can ignore that, because these boxes don't use them.
 
 To use it in your own scene, link or append the **Strongbox** collection. The **Key** is a separate collection.
 
@@ -44,13 +62,16 @@ In `Strongbox.blend`, select the **Strongbox** empty, the small cube outline in 
 | Locked | 1 slides the bolt through the hasp's loop, and 0 lets it go | 0 to 1 |
 | Handle swing | 0 hangs down | 0 to 180° |
 | Cover swing | Moves the keyhole cover. 90° clears the hole | -180 to 180° |
+| Staining | How much the metal has stained the wood. Use 1 for iron and about 0.3 for brass | 0 to 1 |
 | Detail | 1 Hero, 2 Standard, 3 Background | 1 to 3 |
 
 **It opens at Standard.** Hero takes a few seconds to update, so set everything else first.
 
 ## Changing the wood or metal
 
-Every piece shares one node group called **Strongbox finish**. Select any piece, open that group in the Geometry Nodes editor, and choose a different material in **Wood**, **End grain** or **Metal**. The whole box changes.
+Every piece shares one node group called **Strongbox finish**. Select any piece, open that group in the Geometry Nodes editor, and choose a different material in **Wood**, **End grain** or **Metal**. The whole box changes. For brass, turn **Staining** down to about 0.3 as well.
+
+The materials used for the other looks are in [wood-pine](https://github.com/StoryUniverseStudio/wood-pine), [wood-rosewood](https://github.com/StoryUniverseStudio/wood-rosewood) and [brass](https://github.com/StoryUniverseStudio/brass).
 
 Your material should use the UV map `UVMap`, where one unit is 1 metre and grain runs along U.
 
@@ -90,8 +111,11 @@ This repository holds only the instructions for fitting the parts together. Each
 | [metal-lock](https://github.com/StoryUniverseStudio/metal-lock) | 1.1.1 | The lock, and the cutters that make room for it |
 | [metal-key](https://github.com/StoryUniverseStudio/metal-key) | 1.0.1 | The key |
 | [metal-fastener](https://github.com/StoryUniverseStudio/metal-fastener) | 1.0.2 | 76 nails |
-| [wood-oak](https://github.com/StoryUniverseStudio/wood-oak) | 1.0.4 | All the timber |
-| [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) | 1.1.2 | All the ironwork |
+| [wood-oak](https://github.com/StoryUniverseStudio/wood-oak) | 1.0.4 | The oak timber |
+| [wood-pine](https://github.com/StoryUniverseStudio/wood-pine) | 1.0.1 | The pine timber |
+| [wood-rosewood](https://github.com/StoryUniverseStudio/wood-rosewood) | 1.0.1 | The rosewood timber |
+| [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) | 1.1.2 | The ironwork |
+| [brass](https://github.com/StoryUniverseStudio/brass) | 1.0.1 | The brass on the rosewood box |
 | [weathering](https://github.com/StoryUniverseStudio/weathering) | 1.0.2 | The dirt around the ironwork |
 
 ## Rebuilding the files
@@ -104,15 +128,18 @@ blender -b --factory-startup --python-exit-code 1 -P source/build.py
 
 ## Textures
 
-All three texture sets were made by [ambientCG](https://ambientcg.com/) and released under CC0. No credit is required, but they deserve it.
+All the texture sets were made by [ambientCG](https://ambientcg.com/) and released under CC0. No credit is required, but they deserve it.
 
 | Used for | Texture | Original | Also listed at | Download used |
 |---|---|---|---|---|
 | Iron | Metal 021 | [ambientCG](https://ambientcg.com/a/Metal021) | [CC0 Textures](https://cc0-textures.com/t/cc0t-metal-021) | [8K JPG](https://ambientcg.com/get?file=Metal021_8K-JPG.zip) |
-| Boards | Wood 049 | [ambientCG](https://ambientcg.com/a/Wood049) | [CC0 Textures](https://cc0-textures.com/t/cc0t-wood-049) | [8K JPG](https://ambientcg.com/get?file=Wood049_8K-JPG.zip) |
+| Brass | Metal 048 C | [ambientCG](https://ambientcg.com/a/Metal048C) | | [8K JPG](https://ambientcg.com/get?file=Metal048C_8K-JPG.zip) |
+| Oak boards | Wood 049 | [ambientCG](https://ambientcg.com/a/Wood049) | [CC0 Textures](https://cc0-textures.com/t/cc0t-wood-049) | [8K JPG](https://ambientcg.com/get?file=Wood049_8K-JPG.zip) |
+| Pine boards | Wood 098 | [ambientCG](https://ambientcg.com/a/Wood098) | [CC0 Textures](https://cc0-textures.com/t/cc0t-wood-098) | [8K JPG](https://ambientcg.com/get?file=Wood098_8K-JPG.zip) |
+| Rosewood boards | Wood 067 | [ambientCG](https://ambientcg.com/a/Wood067) | [CC0 Textures](https://cc0-textures.com/t/cc0t-wood-067) | [8K JPG](https://ambientcg.com/get?file=Wood067_8K-JPG.zip) |
 | Board ends | Tree End 003 | [ambientCG](https://ambientcg.com/a/TreeEnd003) | [CC0 Textures](https://cc0-textures.com/t/cc0t-tree-end-003) | [4K JPG](https://ambientcg.com/get?file=TreeEnd003_4K-JPG.zip) |
 
-The image files are in [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) and [wood-oak](https://github.com/StoryUniverseStudio/wood-oak).
+The image files are in the material repositories, not here.
 
 See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their terms.
 
@@ -128,6 +155,7 @@ This model was made with AI assistance, using **Claude Opus 5.6** by [Anthropic]
 
 ## Versions
 
+- **2.1.0:** adds pine and rosewood boxes, and the Staining setting
 - **2.0.1:** adds asset.json, which lists the version and what this needs
 - **2.0.0:** rebuilt from adjustable parts, with one control object, a working hasp and hinges, and three detail levels
 - **1.0.0:** first version, in one fixed size

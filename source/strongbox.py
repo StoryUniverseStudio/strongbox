@@ -10,6 +10,7 @@ CONTROLS = {   # name: (default, lowest, highest, kind, short name used in formu
     'Locked': (1., 0., 1., 'FACTOR', 'K', '1 holds the hasp, 0 lets it go'),
     'Handle swing': (0., 0., math.pi, 'ANGLE', 'S', '0 hangs down'),
     'Cover swing': (0., -math.pi, math.pi, 'ANGLE', 'C', '0 hangs over the keyhole. 90 degrees clears it'),
+    'Staining': (1., 0., 1., 'FACTOR', 'W', 'How much the metal has stained the wood. Iron stains it a lot, and brass much less'),
     'Detail': (2, 1, 3, 'NONE', 'V', '1 Hero, 2 Standard, 3 Background'),
 }
 # formulas, in metres. The front faces -Y and the ground is Z = 0
@@ -41,6 +42,24 @@ def finish(real):
         plain[n] = bpy.data.materials.new(f'{n} (set in Strongbox finish)'); q = g.nodes.new('GeometryNodeReplaceMaterial'); q.label = n; q.width = 240; q.location = (i * 280, 0)
         q.inputs['Old'].default_value = plain[n]; q.inputs['New'].default_value = m; g.links.new(last.outputs[0], q.inputs['Geometry']); last = q
     end = g.nodes.new('NodeGroupOutput'); end.location = (900, 0); g.links.new(last.outputs[0], end.inputs[0]); return g, plain
+
+
+def staining():
+    """Turns down the stains that Contact grime left on a board. It only needs the stored values, so it also works on the ready-made shapes."""
+    g = bpy.data.node_groups.new('Strongbox staining', 'GeometryNodeTree'); g.is_modifier = True
+    g.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry'); q = g.interface.new_socket('Staining', in_out='INPUT', socket_type='NodeSocketFloat'); q.default_value = 1.; q.min_value = 0.; q.max_value = 1.; q.subtype = 'FACTOR'
+    g.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    start = g.nodes.new('NodeGroupInput'); start.location = (-600, 0); last = start.outputs[0]
+    for i, n in enumerate(('stain', 'rustrun')):
+        read = g.nodes.new('GeometryNodeInputNamedAttribute'); read.data_type = 'FLOAT'; read.inputs['Name'].default_value = n; read.location = (i * 420 - 400, -220)
+        less = g.nodes.new('ShaderNodeMath'); less.operation = 'MULTIPLY'; less.location = (i * 420 - 200, -220); keep = g.nodes.new('GeometryNodeStoreNamedAttribute'); keep.data_type = 'FLOAT'; keep.domain = 'POINT'; keep.inputs['Name'].default_value = n; keep.location = (i * 420, 0)
+        g.links.new(read.outputs['Attribute'], less.inputs[0]); g.links.new(start.outputs[1], less.inputs[1]); g.links.new(less.outputs[0], next(s for s in keep.inputs if s.name == 'Value' and s.enabled)); g.links.new(last, keep.inputs['Geometry']); last = keep.outputs[0]
+    end = g.nodes.new('NodeGroupOutput'); end.location = (700, 0); g.links.new(last, end.inputs[0]); return g, q.identifier
+
+
+def stain(o, group, box):   # follows the Staining setting on the control object
+    g, i = group; md = o.modifiers.new('Staining', 'NODES'); md.node_group = g; d = o.driver_add(f'modifiers["Staining"].properties.inputs.{i}.value').driver; d.type = 'SCRIPTED'
+    v = d.variables.new(); v.name = 'W'; v.targets[0].id = box; v.targets[0].data_path = '["Staining"]'; d.expression = 'W'; return md
 
 
 def build(parts, mats, scene):
@@ -145,7 +164,10 @@ def build(parts, mats, scene):
     # ---- cut the keyhole, then add dirt where parts touch
     for o in wood[:2]:
         for n, q in (('Keyhole', cut), ('Pocket', pocket)): b = o.modifiers.new(n, 'BOOLEAN'); b.operation = 'DIFFERENCE'; b.object = q; b.solver = 'EXACT'; b.material_mode = 'TRANSFER'
-    for i, o in enumerate([*cols['Body timber'].objects, *cols['Lid timber'].objects]): effect(o, 'Contact grime', Ironwork=cols['Lid ironwork' if o.parent == pivot else 'Body ironwork'], Up_from=box, Seed=i * 7.3)
+    less = staining()
+    for i, o in enumerate([*cols['Body timber'].objects, *cols['Lid timber'].objects]):
+        effect(o, 'Contact grime', Ironwork=cols['Lid ironwork' if o.parent == pivot else 'Body ironwork'], Up_from=box, Seed=i * 7.3); stain(o, less, box)
+        for q in ('show_viewport', 'show_render'): drive(o, f'modifiers["Staining"].{q}', 'V < 3')
     for c in ('Body', 'Lid'):
         for o in cols[c + ' ironwork'].objects: effect(o, 'Nail rust', Nails=cols[c + ' nails'])
     for o in [q for q in bpy.data.objects if q.type == 'MESH' and q not in (cut, pocket) and q.modifiers and (q.parent in (box, pivot) or q == key)]: o.modifiers.new('Finish', 'NODES').node_group = look

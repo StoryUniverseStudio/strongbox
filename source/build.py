@@ -3,8 +3,8 @@
 Run from the repository folder:
     blender -b --factory-startup --python-exit-code 1 -P source/build.py
 
-It needs these repositories in folders beside this one: forged-iron, metal-fastener, metal-handle, metal-hasp, metal-hinge, metal-key,
-metal-lock, metal-sheet, metal-strap, weathering, wood-oak and wooden-board.
+It needs these repositories in folders beside this one: brass, forged-iron, metal-fastener, metal-handle, metal-hasp, metal-hinge, metal-key,
+metal-lock, metal-sheet, metal-strap, weathering, wood-oak, wood-pine, wood-rosewood and wooden-board.
 Change the layout in strongbox.py. Don't edit the ready-made files by hand.
 """
 import bpy, bmesh, math, os, sys
@@ -13,6 +13,9 @@ import strongbox as model
 BESIDE = os.path.dirname(os.path.dirname(HERE))
 PARTS = {'wooden-board/Wooden board': ['Wooden board'], 'metal-strap/Metal strap': ['Metal strap'], 'metal-hinge/Metal hinge': ['Metal hinge'], 'metal-handle/Metal handle': ['Metal handle'], 'metal-hasp/Metal hasp': ['Metal hasp'], 'metal-lock/Metal lock': ['Metal lock', 'Keyhole cutter', 'Pocket cutter'],
          'metal-key/Metal key': ['Metal key'], 'metal-sheet/Metal sheet': ['Metal sheet'], 'metal-fastener/Metal fastener': ['Metal fastener'], 'weathering/Weathering': ['Contact grime', 'Nail rust']}
+
+# The other chests hold no shapes. They link the shapes in the oak files, and only choose other materials and how stained the wood is
+LOOKS = {'pine': ('wood-pine/Pine wood', 'Pine', 'forged-iron/Forged iron', 'Forged iron', 1.), 'rosewood': ('wood-rosewood/Rosewood', 'Rosewood', 'brass/Aged brass', 'Aged brass', .3)}
 
 
 def load(base, path, kind, names, link):
@@ -38,7 +41,7 @@ def save(name): bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, name + '.
 def wrong_drivers(): return [o.name for o in bpy.data.objects if o.animation_data for f in o.animation_data.drivers if not f.driver.is_valid or not f.driver.is_simple_expression]
 
 
-only = os.environ.get('ONLY', 'adjustable Hero Standard Background').split()   # to rebuild just some of the files
+only = os.environ.get('ONLY', 'adjustable Hero Standard Background pine rosewood').split()   # to rebuild just some of the files
 if 'adjustable' in only:
     s, box, pivot, key, root = fresh(''); bpy.context.view_layer.update(); bad = wrong_drivers()
     if bad: sys.exit(f'Broken drivers: {bad}')
@@ -80,3 +83,24 @@ for level, number, textures in (('Hero', 1, ''), ('Standard', 2, ' - 4K'), ('Bac
     for g in list(bpy.data.node_groups):
         if not g.library: bpy.data.node_groups.remove(g)
     bpy.data.orphans_purge(do_recursive=True); root.asset_mark(); key.users_collection[0].asset_mark(); save('Strongbox - ' + level); print('LEVEL', level, len(baked), 'objects', total, 'faces', len(same), 'shapes')
+
+for look, (wood, name, metal, metal_name, stained) in LOOKS.items():
+    if look not in only: continue
+    for level, textures in (('Hero', ''), ('Standard', ' - 4K'), ('Background', ' - 1K')):
+        bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.unit_settings.system = 'METRIC'; s.unit_settings.length_unit = 'MILLIMETERS'; base = 'Strongbox - ' + level; near = os.path.dirname(OUT)
+        for c in load(OUT, base, 'collections', ['Strongbox', 'Key'], False).values(): s.collection.children.link(c); c.asset_mark()
+        objects = [o for o in bpy.data.objects if o.type == 'MESH']; shapes = load(OUT, base, 'meshes', sorted({o.data.name for o in objects}), True)
+        wm = load(near, wood + textures, 'materials', [name, name + ' end grain'], True); mm = load(near, metal + textures, 'materials', [metal_name], True)
+        new = {'Oak': wm[name], 'Oak end grain': wm[name + ' end grain'], 'Forged iron': mm[metal_name]}; copies = {o.data for o in objects}
+        for o in objects:
+            o.data = shapes[o.data.name]
+            for slot, m in zip(o.material_slots, o.data.materials): slot.link = 'OBJECT'; slot.material = new[m.name]
+        box = bpy.data.objects['Strongbox']
+        if stained < 1 and level != 'Background':
+            box['Staining'] = stained; box.id_properties_ui('Staining').update(min=0., max=1., soft_min=0., soft_max=1., default=stained, description=model.CONTROLS['Staining'][5]); less = model.staining()
+            for o in objects:
+                if 'stain' in o.data.attributes: model.stain(o, less, box)
+        for me in copies: bpy.data.meshes.remove(me)
+        bpy.data.orphans_purge(do_recursive=True); own = [m.name for m in [*bpy.data.meshes, *bpy.data.materials] if not m.library]
+        if own or wrong_drivers(): sys.exit(f'{look} {level} has its own shapes or materials, or broken drivers: {own[:5]}')
+        save(f'Strongbox {look} - {level}'); print('LOOK', look, level, len(objects), 'objects')
