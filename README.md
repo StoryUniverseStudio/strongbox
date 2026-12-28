@@ -12,20 +12,35 @@ A small iron-bound oak strongbox and its key, in the style of the early 1800s. M
 ## The model
 
 - **Size:** about 46 × 28 × 20 cm, modelled at real-world scale in metres
-- **Detail:** 124 separate mesh objects and about 2.6 million faces
-- **Parts:** every board, strap, nail, hinge piece and handle is its own object
+- **Detail:** 122 separate mesh objects and about 2.6 million faces
 - **Made with:** Blender 5.3, with materials set up for Cycles
+
+## The parts
+
+This file assembles parts from other repositories, so each part can be reused or improved on its own.
+
+| Repository | Version | Used here |
+|---|---|---|
+| [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) | v1.0.0 | All ironwork |
+| [aged-oak](https://github.com/StoryUniverseStudio/aged-oak) | v1.0.0 | All timber |
+| [rose-head-nail](https://github.com/StoryUniverseStudio/rose-head-nail) | v1.0.0 | 73 nails |
+| [oak-board](https://github.com/StoryUniverseStudio/oak-board) | v1.0.0 | 14 boards and battens |
+| [iron-strap](https://github.com/StoryUniverseStudio/iron-strap) | v1.0.0 | 2 |
+| [corner-iron](https://github.com/StoryUniverseStudio/corner-iron) | v1.0.0 | 8 |
+| [strap-hinge](https://github.com/StoryUniverseStudio/strap-hinge) | v1.0.0 | 2 |
+| [drop-handle](https://github.com/StoryUniverseStudio/drop-handle) | v1.0.0 | 2 |
+| [box-lock](https://github.com/StoryUniverseStudio/box-lock) | v1.0.0 | 1 |
+| [iron-key](https://github.com/StoryUniverseStudio/iron-key) | v1.0.0 | 1 |
+
+Clone them all into the same parent folder, side by side with this one, and keep the folder names. If a folder is missing, those parts won't show.
 
 ## How to use it
 
-1. Download or clone the whole repository, and keep the `maps` folder beside `Strongbox.blend`.
-2. Open `Strongbox.blend`, or append the `Strongbox` collection into your own scene.
-3. To open the lid, rotate the `Lid pivot` empty on X. `-105°` is fully open.
-4. To move the whole box, move the `Strongbox` empty. The key has its own empty, `Key`.
+1. Open `Strongbox.blend`, or link the `Strongbox` collection into your own scene.
+2. To open the lid, rotate the `Lid pivot` empty on X. `-105°` is fully open.
+3. To move the whole box, move the `Strongbox` empty. The key is a separate object.
 
-The file contains no lights or camera, so add your own before rendering.
-
-The grime and staining are stored in the mesh as attributes (`wear`, `cavity`, `grime`, `stain` and `rustrun`), and the materials read them. Keep them if you edit or export the model.
+No lights or camera are included. The grime is live: each board has a **Contact grime** modifier that follows the ironwork around it, so moving a strap moves its dirt.
 
 ## Textures
 
@@ -37,7 +52,7 @@ All three texture sets were made by [ambientCG](https://ambientcg.com/) and rele
 | Boards | Wood 049 | [ambientCG](https://ambientcg.com/a/Wood049) | [CC0 Textures](https://cc0-textures.com/t/cc0t-wood-049) | [8K JPG](https://ambientcg.com/get?file=Wood049_8K-JPG.zip) |
 | Board ends | Tree End 003 | [ambientCG](https://ambientcg.com/a/TreeEnd003) | [CC0 Textures](https://cc0-textures.com/t/cc0t-tree-end-003) | [4K JPG](https://ambientcg.com/get?file=TreeEnd003_4K-JPG.zip) |
 
-The image files in `maps` are unchanged. Their colours are adjusted inside the Blender materials.
+The image files are in [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) and [aged-oak](https://github.com/StoryUniverseStudio/aged-oak).
 
 See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their terms.
 
