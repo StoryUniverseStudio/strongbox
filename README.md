@@ -1,12 +1,13 @@
 # Strongbox
 
-An adjustable iron-bound strongbox with a working lid, hinges, handles and lock, and a key that fits, in the style of the early 1800s. Made in Blender.
+An adjustable iron-bound strongbox with a working lid, hinges, handles, hasp and lock, and a key that fits, in the style of the early 1800s. Made in Blender.
 
 ![The strongbox, closed, with its key](images/preview.jpg)
 
 | | |
 |---|---|
 | ![The key in the lock](images/lock.jpg) | ![Open](images/open.jpg) |
+| ![The hasp lifted off the lock](images/hasp.jpg) | ![Three sizes from the same file](images/sizes.jpg) |
 | ![Handle and corner irons](images/end.jpg) | ![Back and hinges](images/back.jpg) |
 
 - **One control object:** change the size, open the lid or lift the handles from one place
@@ -39,11 +40,11 @@ In `Strongbox.blend`, select the **Strongbox** empty, the small cube outline in 
 |---|---|---|
 | Length, Depth, Height | Resizes the boards and straps, and moves every fitting to match. Boards and ironwork keep their thickness | 40-160, 27-90 and 22-90 cm |
 | Lid angle | Opens the lid, and the hinges with it | 0 to 110° |
+| Hasp angle | Lifts the hasp off the lock. Do this before opening the lid | 0 to 255° |
+| Locked | 1 slides the bolt through the hasp's loop, and 0 lets it go | 0 to 1 |
 | Handle swing | 0 hangs down | 0 to 180° |
 | Cover swing | Moves the keyhole cover. 90° clears the hole | -180 to 180° |
 | Detail | 1 Hero, 2 Standard, 3 Background | 1 to 3 |
-
-![Three sizes from the same file](images/sizes.jpg)
 
 **It opens at Standard.** Hero takes a few seconds to update, so set everything else first.
 
@@ -56,14 +57,15 @@ Your material should use the UV map `UVMap`, where one unit is 1 metre and grain
 ## Ready-made files
 
 - **To open the lid,** rotate the **Lid pivot** empty on X. -105° is fully open. The moving half of each hinge follows.
+- **To lift the hasp,** rotate the **Hasp pivot** empty on X. Try -90°. Lift it before opening the lid.
 - **To move the box,** move the **Strongbox** empty.
-- The size, handles and keyhole cover are fixed.
+- The size, handles, keyhole cover and bolt are fixed.
 
 | Level | Faces | Textures |
 |---|---|---|
-| Hero | About 2.65 million | 8K |
-| Standard | About 104,000 | 4K |
-| Background | About 6,900 | 1K |
+| Hero | About 2.68 million | 8K |
+| Standard | About 106,000 | 4K |
+| Background | About 7,200 | 1K |
 
 ![Hero, Standard and Background](images/detail-levels.jpg)
 
@@ -71,7 +73,7 @@ Your material should use the UV map `UVMap`, where one unit is 1 metre and grain
 
 - **The dirt is live** in `Strongbox.blend`. It follows the ironwork, so moving a strap moves its stains. It's off at Background.
 - **Number of nails:** this stays the same at every size, so on a very large chest you may want to add more.
-- **The lock has no working parts inside.** There is a plate on the inside of the front board.
+- **Inside the lock** there is only the bolt that holds the hasp. Turning the key doesn't move it, so change **Locked** at the same time.
 
 ## The parts
 
@@ -80,13 +82,14 @@ This repository holds only the instructions for fitting the parts together. Each
 | Repository | Version | Used here |
 |---|---|---|
 | [wooden-board](https://github.com/StoryUniverseStudio/wooden-board) | 1.2.1 | 10 boards for the box, 4 for the lid |
-| [metal-sheet](https://github.com/StoryUniverseStudio/metal-sheet) | 1.1.0 | The plate behind the lock |
-| [metal-strap](https://github.com/StoryUniverseStudio/metal-strap) | 1.2.0 | 2 body straps, 2 lid straps, 8 corner irons and the hasp |
+| [metal-sheet](https://github.com/StoryUniverseStudio/metal-sheet) | 1.2.0 | The plate behind the lock |
+| [metal-strap](https://github.com/StoryUniverseStudio/metal-strap) | 1.2.0 | 2 body straps, 2 lid straps and 8 corner irons |
 | [metal-hinge](https://github.com/StoryUniverseStudio/metal-hinge) | 1.0.1 | 2 hinges |
+| [metal-hasp](https://github.com/StoryUniverseStudio/metal-hasp) | 1.0.0 | The hasp |
 | [metal-handle](https://github.com/StoryUniverseStudio/metal-handle) | 1.0.0 | 2 handles |
-| [metal-lock](https://github.com/StoryUniverseStudio/metal-lock) | 1.0.0 | The lock and the keyhole cutter |
+| [metal-lock](https://github.com/StoryUniverseStudio/metal-lock) | 1.1.0 | The lock, and the cutters that make room for it |
 | [metal-key](https://github.com/StoryUniverseStudio/metal-key) | 1.0.0 | The key |
-| [metal-fastener](https://github.com/StoryUniverseStudio/metal-fastener) | 1.0.1 | 77 nails |
+| [metal-fastener](https://github.com/StoryUniverseStudio/metal-fastener) | 1.0.1 | 76 nails |
 | [wood-oak](https://github.com/StoryUniverseStudio/wood-oak) | 1.0.3 | All the timber |
 | [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) | 1.1.1 | All the ironwork |
 | [weathering](https://github.com/StoryUniverseStudio/weathering) | 1.0.1 | The dirt around the ironwork |
@@ -123,7 +126,7 @@ This model was made with AI assistance, using **Claude Opus 5.6** by [Anthropic]
 
 ## Versions
 
-- **2.0.0:** rebuilt from adjustable parts, with one control object, working hinges and three detail levels
+- **2.0.0:** rebuilt from adjustable parts, with one control object, a working hasp and hinges, and three detail levels
 - **1.0.0:** first version, in one fixed size
 
 ## Licence

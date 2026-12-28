@@ -36,6 +36,7 @@ bpy.context.view_layer.update()
 
 - **Origin:** the **Strongbox** empty is on the ground, in the middle of the body. The front faces -Y. Move, turn or scale the box with it.
 - **Lid pivot:** the lid turns on X around the hinge pins. In `Strongbox.blend` it is driven, so set Lid angle. In the ready-made files, rotate the empty: -105 degrees is open.
+- **The hasp** must be lifted before the lid opens, or its loop goes through the lock plate. Nothing enforces this. In the ready-made files, rotate **Hasp pivot** on X. With the lid open, it can hang at 0.
 - **Collections:** Body timber, Body ironwork, Body nails, Fittings, Lid timber, Lid ironwork and Lid nails, all inside **Strongbox**.
 - **Detail** is 1, 2 or 3 on the control. The driver adds 1, because the parts' own Detail menus are stored as 2, 3 and 4.
 - **Materials:** each part carries a placeholder, and the shared **Strongbox finish** group, always the last modifier, swaps in the real one. Change it there, not on the parts.
@@ -46,8 +47,10 @@ bpy.context.view_layer.update()
 
 - **Drivers must stay simple.** Use only names, numbers, `min`, `max` and basic arithmetic. Anything else needs script permission, and stops working on other people's computers.
 - **Lid nails and ironwork** must stay in the Lid collections. The dirt looks at those collections, so a lid part in a Body collection would drag stains around as the lid opens.
+- **The hasp is in Lid ironwork,** so the dirt on the front edge of the lid shifts slightly when it lifts.
+- **The hasp and slot line up** because Loop position is .0535 + pin, and the slot and pocket are .045 above the keyhole. Change them together.
 - **Keyhole sizes** are shared by the lock, inner plate, cutter and key. Change them together, in `hole`.
-- **The hinges are split** in the ready-made files, so half can follow the lid. In `Strongbox.blend` each hinge is one object.
+- **The hinges are split** in the ready-made files, so half can follow the lid, and so is the hasp. In `Strongbox.blend` each is one object.
 
 ## Change it
 

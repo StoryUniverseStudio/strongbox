@@ -3,7 +3,7 @@
 Run from the repository folder:
     blender -b --factory-startup --python-exit-code 1 -P source/build.py
 
-It needs these repositories in folders beside this one: forged-iron, metal-fastener, metal-handle, metal-hinge, metal-key,
+It needs these repositories in folders beside this one: forged-iron, metal-fastener, metal-handle, metal-hasp, metal-hinge, metal-key,
 metal-lock, metal-sheet, metal-strap, weathering, wood-oak and wooden-board.
 Change the layout in strongbox.py. Don't edit the ready-made files by hand.
 """
@@ -11,7 +11,7 @@ import bpy, bmesh, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get('OUT', os.path.dirname(HERE)); sys.path.insert(0, HERE)
 import strongbox as model
 BESIDE = os.path.dirname(os.path.dirname(HERE))
-PARTS = {'wooden-board/Wooden board': ['Wooden board'], 'metal-strap/Metal strap': ['Metal strap'], 'metal-hinge/Metal hinge': ['Metal hinge'], 'metal-handle/Metal handle': ['Metal handle'], 'metal-lock/Metal lock': ['Metal lock', 'Keyhole cutter'],
+PARTS = {'wooden-board/Wooden board': ['Wooden board'], 'metal-strap/Metal strap': ['Metal strap'], 'metal-hinge/Metal hinge': ['Metal hinge'], 'metal-handle/Metal handle': ['Metal handle'], 'metal-hasp/Metal hasp': ['Metal hasp'], 'metal-lock/Metal lock': ['Metal lock', 'Keyhole cutter', 'Pocket cutter'],
          'metal-key/Metal key': ['Metal key'], 'metal-sheet/Metal sheet': ['Metal sheet'], 'metal-fastener/Metal fastener': ['Metal fastener'], 'weathering/Weathering': ['Contact grime', 'Nail rust']}
 
 
@@ -50,15 +50,20 @@ for level, number, textures in (('Hero', 1, ''), ('Standard', 2, ' - 4K'), ('Bac
     objects = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render]; hinges = [o for o in objects if o.name.startswith('Hinge')]
     def shape(o): return bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()), preserve_all_data_layers=True, depsgraph=bpy.context.evaluated_depsgraph_get())
     baked = {o: shape(o) for o in objects}
-    # half of each hinge has to follow the lid, so find which points move when it opens
-    box['Lid angle'] = .5; box.update_tag(); bpy.context.view_layer.update(); moves = {}
-    for o in hinges: moves[o] = [(a.co - b.co).length > 1e-6 for a, b in zip(baked[o].vertices, shape(o).vertices)]
-    box['Lid angle'] = 0.; box.update_tag(); bpy.context.view_layer.update(); at = {o: o.matrix_basis.copy() for o in [*objects, pivot]}
-    cut = bpy.data.objects['Keyhole cutter']; bpy.data.objects.remove(cut)
+    # part of each hinge has to follow the lid, and part of the hasp has to lift, so find which points move
+    moves = {}
+    for setting, group in (('Lid angle', hinges), ('Hasp angle', [bpy.data.objects['Hasp']])):
+        box[setting] = .5; box.update_tag(); bpy.context.view_layer.update()
+        for o in group: moves[o] = [(a.co - b.co).length > 1e-6 for a, b in zip(baked[o].vertices, shape(o).vertices)]
+        box[setting] = 0.
+    box.update_tag(); bpy.context.view_layer.update(); at = {o: o.matrix_basis.copy() for o in [*objects, pivot]}
+    for n in ('Keyhole cutter', 'Pocket cutter'): bpy.data.objects.remove(bpy.data.objects[n])
     for o in [*objects, pivot]:
         o.animation_data_clear(); o.modifiers.clear(); o.matrix_basis = at[o]
-    for o in hinges:
-        half = bpy.data.objects.new(o.name + ', lid half', baked[o].copy()); o.users_collection[0].objects.link(half); half.parent = pivot; half.matrix_basis = at[pivot].inverted() @ at[o]
+    hasp = bpy.data.objects['Hasp']; lift = bpy.data.objects.new('Hasp pivot', None); lift.empty_display_type = 'ARROWS'; lift.empty_display_size = .03; root.objects.link(lift); lift.parent = pivot; lift.location = at[hasp].translation; lift_at = lift.matrix_basis.copy()
+    for o in moves:
+        half = bpy.data.objects.new(o.name + (', swinging half' if o == hasp else ', lid half'), baked[o].copy()); o.users_collection[0].objects.link(half)
+        half.parent = lift if o == hasp else pivot; half.matrix_basis = (lift_at if o == hasp else at[pivot]).inverted() @ at[o]
         for part, mesh, keep in ((o, baked[o], False), (half, half.data, True)):
             bm = bmesh.new(); bm.from_mesh(mesh); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[v for v, m in zip(bm.verts, moves[o]) if m != keep], context='VERTS'); bm.to_mesh(mesh); bm.free(); baked[part] = mesh
     for n in list(box.keys()): del box[n]

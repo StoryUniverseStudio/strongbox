@@ -6,6 +6,8 @@ CONTROLS = {   # name: (default, lowest, highest, kind, short name used in formu
     'Depth': (.28, .27, .9, 'DISTANCE', 'D', 'Front to back'),
     'Height': (.2275, .22, .9, 'DISTANCE', 'H', 'From the ground to the top of the lid'),
     'Lid angle': (0., 0., math.radians(110), 'ANGLE', 'A', '0 is closed'),
+    'Hasp angle': (0., 0., math.radians(255), 'ANGLE', 'P', '0 is closed. Lift it before opening the lid'),
+    'Locked': (1., 0., 1., 'FACTOR', 'K', '1 holds the hasp, 0 lets it go'),
     'Handle swing': (0., 0., math.pi, 'ANGLE', 'S', '0 hangs down'),
     'Cover swing': (0., -math.pi, math.pi, 'ANGLE', 'C', '0 hangs over the keyhole. 90 degrees clears it'),
     'Detail': (2, 1, 3, 'NONE', 'V', '1 Hero, 2 Standard, 3 Background'),
@@ -50,7 +52,7 @@ def build(parts, mats, scene):
     box = bpy.data.objects.new('Strongbox', None); box.empty_display_type = 'CUBE'; box.empty_display_size = .03; root.objects.link(box)
     for n, (v, lo, hi, kind, _, tip) in CONTROLS.items():
         box[n] = v; ui = box.id_properties_ui(n)
-        ui.update(min=lo, max=hi, soft_min=lo, soft_max=hi, description=tip, default=v, **({} if kind == 'NONE' else {'subtype': kind, 'precision': 3 if kind == 'DISTANCE' else 1}))
+        ui.update(min=lo, max=hi, soft_min=lo, soft_max=hi, description=tip, default=v, **({} if kind in ('NONE', 'FACTOR') else {'subtype': kind, 'precision': 3 if kind == 'DISTANCE' else 1}))
     short = {c[4]: n for n, c in CONTROLS.items()}
 
     def drive(o, path, formula, i=-1):
@@ -122,14 +124,15 @@ def build(parts, mats, scene):
                 for d in (.0165, .05): nail((f'{sx}(L/2 - {d})', f'{sy}(D/2 + 0.0025)', z), out, Size_1=.0125, Height_1=.0042); nail((f'{sx}(L/2 + 0.0025)', f'{sy}(D/2 - {d})', z), end, Size_1=.0125, Height_1=.0042)
 
     # ---- hasp, lock and handles
-    long = f'({lidw}*0.7)'; strap('Hasp strap', ('0', f'{front} + {long}/2', 'H'), over, True, {'Length': long}, Width=.033, Arm_1=.049)
+    long = f'({lidw}*0.7)'; pin = .005 * .535 + ST   # from the lid's front corner to the middle of the hasp's pin
+    add('Hasp', 'Metal hasp', 'Lid ironwork', ('0', f'{front} - {pin:.6f}', f'H + {pin:.6f}'), Matrix(((0, 1, 0), (-1, 0, 0), (0, 0, 1))).to_euler(), True, {'Open': 'P', 'Fixed length': f'{long} + {pin:.6f}'}, Width=.033, Thickness=ST, Tip_length=.024, Holes=0, Loop_position=.0535 + pin)
     for f in (.12, .36, .6, .8): nail(('0', f'{front} + {long}*{f}', f'H + {ST}'), TOPSIDE, True)
-    nail(('0', f'{front} - {ST}', 'H - 0.0405'), FRONT, True, Size_1=.018, Height_1=.0065, Length=.004, End_2='None')
     hole = dict(Keyhole_width=.011, Keyhole_height=.026, Slot_width=.005); at = ('0', '-D/2', KEYHOLE)
-    lock = add('Lock', 'Metal lock', 'Body ironwork', at, facing(FRONT, UP), driven={'Cover swing': 'C'}, Height=.1, Width=.094, Keyhole_position=-.015, **hole)
+    lock = add('Lock', 'Metal lock', 'Body ironwork', at, facing(FRONT, UP), driven={'Cover swing': 'C', 'Locked': 'K'}, Height=.1, Width=.094, Keyhole_position=-.015, Hasp_slot=True, Hasp_slot_position=.03, Hasp_bolt=True, **hole)
     for sx in (-1, 1):
         for sz in (-1, 1): nail((sx * .038, '-(D/2 + 0.002)', f'{KEYHOLE} + {.015 + sz * .039:.4f}'), FRONT, Size_1=.0125, Height_1=.0042)
-    cut = add('Keyhole cutter', 'Keyhole cutter', 'Fittings', at, facing(FRONT, UP), detail=False, Material=mats['Wood'], Depth=.03, **hole); cut.display_type = 'WIRE'; cut.hide_render = True
+    cut = add('Keyhole cutter', 'Keyhole cutter', 'Fittings', at, facing(FRONT, UP), detail=False, Material=mats['Wood'], Depth=.03, **hole); pocket = add('Pocket cutter', 'Pocket cutter', 'Fittings', ('0', '-D/2', f'{KEYHOLE} + 0.045'), facing(FRONT, UP), detail=False, Material=mats['Wood'])   # room for the loop and bolt
+    for q in (cut, pocket): q.display_type = 'WIRE'; q.hide_render = True
     add('Lock back plate, inside', 'Metal sheet', 'Fittings', ('0', f'-(D/2 - {T + .0002})', f'{KEYHOLE} + 0.005'), facing(BACK, RIGHT), Length=.08, Width=.094, Holes=2, Hole_rows=2, Keyhole=True, Keyhole_position=-.005, **hole)
     for sx in (-.035, .035):
         for sz in (-.028, .028): nail((sx, f'-(D/2 - {T + .0022})', f'{KEYHOLE} + {.005 + sz:.4f}'), BACK, Size_1=.0095, Height_1=.0032, Length=.012)
@@ -141,9 +144,9 @@ def build(parts, mats, scene):
 
     # ---- cut the keyhole, then add dirt where parts touch
     for o in wood[:2]:
-        b = o.modifiers.new('Keyhole', 'BOOLEAN'); b.operation = 'DIFFERENCE'; b.object = cut; b.solver = 'EXACT'; b.material_mode = 'TRANSFER'
+        for n, q in (('Keyhole', cut), ('Pocket', pocket)): b = o.modifiers.new(n, 'BOOLEAN'); b.operation = 'DIFFERENCE'; b.object = q; b.solver = 'EXACT'; b.material_mode = 'TRANSFER'
     for i, o in enumerate([*cols['Body timber'].objects, *cols['Lid timber'].objects]): effect(o, 'Contact grime', Ironwork=cols['Lid ironwork' if o.parent == pivot else 'Body ironwork'], Up_from=box, Seed=i * 7.3)
     for c in ('Body', 'Lid'):
         for o in cols[c + ' ironwork'].objects: effect(o, 'Nail rust', Nails=cols[c + ' nails'])
-    for o in [q for q in bpy.data.objects if q.type == 'MESH' and q != cut and q.modifiers and (q.parent in (box, pivot) or q == key)]: o.modifiers.new('Finish', 'NODES').node_group = look
+    for o in [q for q in bpy.data.objects if q.type == 'MESH' and q not in (cut, pocket) and q.modifiers and (q.parent in (box, pivot) or q == key)]: o.modifiers.new('Finish', 'NODES').node_group = look
     return box, pivot, key, root
