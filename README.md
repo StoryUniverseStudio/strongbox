@@ -155,6 +155,7 @@ This model was made with AI assistance, using **Claude Opus 5.6** by [Anthropic]
 
 ## Versions
 
+- **2.1.1:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **2.1.0:** adds pine and rosewood boxes, and the Staining setting
 - **2.0.1:** adds asset.json, which lists the version and what this needs
 - **2.0.0:** rebuilt from adjustable parts, with one control object, a working hasp and hinges, and three detail levels

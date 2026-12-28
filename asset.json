@@ -1,13 +1,26 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.0.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
   "schema": 1,
   "name": "strongbox",
   "title": "Strongbox",
   "description": "An adjustable iron-bound strongbox with a working lid, hinges, handles, hasp and lock, and a key that fits, in the style of the early 1800s.",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/strongbox",
+  "tags": [
+    "1800s",
+    "box",
+    "chest",
+    "container",
+    "iron",
+    "lock",
+    "oak",
+    "pine",
+    "rosewood",
+    "storage"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
   "blender": {
     "tested": "5.3"
   },
