@@ -41,6 +41,14 @@ The image files in `maps` are unchanged. Their colours are adjusted inside the B
 
 See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their terms.
 
+## Made with AI assistance
+
+This model was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
+
+- **What the AI did:** wrote the Blender Python script that generates the geometry, UVs, wear, grime and materials, chose the textures, rendered the previews and wrote this readme.
+- **What a person did:** directed the work, set the quality target, and reviewed and approved the result.
+- **What isn't from this process:** the texture images, which are ambientCG's work, as credited above.
+
 ## Licence
 
 [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). You can copy, change and use this model for anything, including commercial work, without asking or giving credit. The full text is in [LICENSE](LICENSE).
