@@ -81,18 +81,18 @@ This repository holds only the instructions for fitting the parts together. Each
 
 | Repository | Version | Used here |
 |---|---|---|
-| [wooden-board](https://github.com/StoryUniverseStudio/wooden-board) | 1.2.1 | 10 boards for the box, 4 for the lid |
-| [metal-sheet](https://github.com/StoryUniverseStudio/metal-sheet) | 1.2.0 | The plate behind the lock |
-| [metal-strap](https://github.com/StoryUniverseStudio/metal-strap) | 1.2.0 | 2 body straps, 2 lid straps and 8 corner irons |
-| [metal-hinge](https://github.com/StoryUniverseStudio/metal-hinge) | 1.0.1 | 2 hinges |
-| [metal-hasp](https://github.com/StoryUniverseStudio/metal-hasp) | 1.0.0 | The hasp |
-| [metal-handle](https://github.com/StoryUniverseStudio/metal-handle) | 1.0.0 | 2 handles |
-| [metal-lock](https://github.com/StoryUniverseStudio/metal-lock) | 1.1.0 | The lock, and the cutters that make room for it |
-| [metal-key](https://github.com/StoryUniverseStudio/metal-key) | 1.0.0 | The key |
-| [metal-fastener](https://github.com/StoryUniverseStudio/metal-fastener) | 1.0.1 | 76 nails |
-| [wood-oak](https://github.com/StoryUniverseStudio/wood-oak) | 1.0.3 | All the timber |
-| [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) | 1.1.1 | All the ironwork |
-| [weathering](https://github.com/StoryUniverseStudio/weathering) | 1.0.1 | The dirt around the ironwork |
+| [wooden-board](https://github.com/StoryUniverseStudio/wooden-board) | 1.2.2 | 10 boards for the box, 4 for the lid |
+| [metal-sheet](https://github.com/StoryUniverseStudio/metal-sheet) | 1.2.1 | The plate behind the lock |
+| [metal-strap](https://github.com/StoryUniverseStudio/metal-strap) | 1.2.1 | 2 body straps, 2 lid straps and 8 corner irons |
+| [metal-hinge](https://github.com/StoryUniverseStudio/metal-hinge) | 1.0.2 | 2 hinges |
+| [metal-hasp](https://github.com/StoryUniverseStudio/metal-hasp) | 1.0.1 | The hasp |
+| [metal-handle](https://github.com/StoryUniverseStudio/metal-handle) | 1.0.1 | 2 handles |
+| [metal-lock](https://github.com/StoryUniverseStudio/metal-lock) | 1.1.1 | The lock, and the cutters that make room for it |
+| [metal-key](https://github.com/StoryUniverseStudio/metal-key) | 1.0.1 | The key |
+| [metal-fastener](https://github.com/StoryUniverseStudio/metal-fastener) | 1.0.2 | 76 nails |
+| [wood-oak](https://github.com/StoryUniverseStudio/wood-oak) | 1.0.4 | All the timber |
+| [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) | 1.1.2 | All the ironwork |
+| [weathering](https://github.com/StoryUniverseStudio/weathering) | 1.0.2 | The dirt around the ironwork |
 
 ## Rebuilding the files
 
@@ -116,6 +116,8 @@ The image files are in [forged-iron](https://github.com/StoryUniverseStudio/forg
 
 See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their terms.
 
+Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and needed repositories are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
+
 ## Made with AI assistance
 
 This model was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
@@ -126,6 +128,7 @@ This model was made with AI assistance, using **Claude Opus 5.6** by [Anthropic]
 
 ## Versions
 
+- **2.0.1:** adds asset.json, which lists the version and what this needs
 - **2.0.0:** rebuilt from adjustable parts, with one control object, a working hasp and hinges, and three detail levels
 - **1.0.0:** first version, in one fixed size
 

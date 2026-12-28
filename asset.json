@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.0.0/asset.schema.json",
+  "schema": 1,
+  "name": "strongbox",
+  "title": "Strongbox",
+  "description": "An adjustable iron-bound strongbox with a working lid, hinges, handles, hasp and lock, and a key that fits, in the style of the early 1800s.",
+  "version": "2.0.1",
+  "type": "assembly",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/strongbox",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "open": {
+      "StoryUniverseStudio/wood-oak": "1.0.4",
+      "StoryUniverseStudio/forged-iron": "1.1.2"
+    },
+    "build": {
+      "StoryUniverseStudio/wooden-board": "1.2.2",
+      "StoryUniverseStudio/metal-sheet": "1.2.1",
+      "StoryUniverseStudio/metal-strap": "1.2.1",
+      "StoryUniverseStudio/metal-hinge": "1.0.2",
+      "StoryUniverseStudio/metal-hasp": "1.0.1",
+      "StoryUniverseStudio/metal-handle": "1.0.1",
+      "StoryUniverseStudio/metal-lock": "1.1.1",
+      "StoryUniverseStudio/metal-key": "1.0.1",
+      "StoryUniverseStudio/metal-fastener": "1.0.2",
+      "StoryUniverseStudio/weathering": "1.0.2",
+      "StoryUniverseStudio/wood-oak": "1.0.4",
+      "StoryUniverseStudio/forged-iron": "1.1.2"
+    }
+  }
+}
