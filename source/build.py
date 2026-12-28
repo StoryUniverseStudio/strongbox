@@ -1,0 +1,77 @@
+"""Rebuilds every .blend file in this repository.
+
+Run from the repository folder:
+    blender -b --factory-startup --python-exit-code 1 -P source/build.py
+
+It needs these repositories in folders beside this one: forged-iron, metal-fastener, metal-handle, metal-hinge, metal-key,
+metal-lock, metal-sheet, metal-strap, weathering, wood-oak and wooden-board.
+Change the layout in strongbox.py. Don't edit the ready-made files by hand.
+"""
+import bpy, bmesh, math, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get('OUT', os.path.dirname(HERE)); sys.path.insert(0, HERE)
+import strongbox as model
+BESIDE = os.path.dirname(os.path.dirname(HERE))
+PARTS = {'wooden-board/Wooden board': ['Wooden board'], 'metal-strap/Metal strap': ['Metal strap'], 'metal-hinge/Metal hinge': ['Metal hinge'], 'metal-handle/Metal handle': ['Metal handle'], 'metal-lock/Metal lock': ['Metal lock', 'Keyhole cutter'],
+         'metal-key/Metal key': ['Metal key'], 'metal-sheet/Metal sheet': ['Metal sheet'], 'metal-fastener/Metal fastener': ['Metal fastener'], 'weathering/Weathering': ['Contact grime', 'Nail rust']}
+
+
+def load(base, path, kind, names, link):
+    path = os.path.join(base, path + '.blend')
+    if not os.path.exists(path): sys.exit(f'Missing {os.path.basename(path)}. Clone its repository into a folder beside this one.')
+    with bpy.data.libraries.load(path, link=link) as (src, dst): setattr(dst, kind, list(names))
+    return dict(zip(names, getattr(dst, kind)))
+
+
+def fresh(textures):   # textures: '' for full size, or ' - 4K' or ' - 1K'
+    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.unit_settings.system = 'METRIC'; s.unit_settings.length_unit = 'MILLIMETERS'; parts = {}
+    for path, names in PARTS.items(): parts |= load(BESIDE, path, 'node_groups', names, False)
+    for g in bpy.data.node_groups:
+        if g.asset_data: g.asset_clear()
+    near = os.path.dirname(OUT)   # materials stay linked, so the pictures are only stored once
+    wood = load(near, 'wood-oak/Oak wood' + textures, 'materials', ['Oak', 'Oak end grain'], True); iron = load(near, 'forged-iron/Forged iron' + textures, 'materials', ['Forged iron'], True)
+    return s, *model.build(parts, {'Wood': wood['Oak'], 'End grain': wood['Oak end grain'], 'Metal': iron['Forged iron']}, s)
+
+
+def save(name): bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, name + '.blend'), compress=True, relative_remap=True)
+
+
+def wrong_drivers(): return [o.name for o in bpy.data.objects if o.animation_data for f in o.animation_data.drivers if not f.driver.is_valid or not f.driver.is_simple_expression]
+
+
+only = os.environ.get('ONLY', 'adjustable Hero Standard Background').split()   # to rebuild just some of the files
+if 'adjustable' in only:
+    s, box, pivot, key, root = fresh(''); bpy.context.view_layer.update(); bad = wrong_drivers()
+    if bad: sys.exit(f'Broken drivers: {bad}')
+    root.asset_mark(); key.users_collection[0].asset_mark(); save('Strongbox')
+
+for level, number, textures in (('Hero', 1, ''), ('Standard', 2, ' - 4K'), ('Background', 3, ' - 1K')):
+    if level not in only: continue
+    s, box, pivot, key, root = fresh(textures); box['Detail'] = number; box.update_tag(); bpy.context.view_layer.update()
+    objects = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render]; hinges = [o for o in objects if o.name.startswith('Hinge')]
+    def shape(o): return bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()), preserve_all_data_layers=True, depsgraph=bpy.context.evaluated_depsgraph_get())
+    baked = {o: shape(o) for o in objects}
+    # half of each hinge has to follow the lid, so find which points move when it opens
+    box['Lid angle'] = .5; box.update_tag(); bpy.context.view_layer.update(); moves = {}
+    for o in hinges: moves[o] = [(a.co - b.co).length > 1e-6 for a, b in zip(baked[o].vertices, shape(o).vertices)]
+    box['Lid angle'] = 0.; box.update_tag(); bpy.context.view_layer.update(); at = {o: o.matrix_basis.copy() for o in [*objects, pivot]}
+    cut = bpy.data.objects['Keyhole cutter']; bpy.data.objects.remove(cut)
+    for o in [*objects, pivot]:
+        o.animation_data_clear(); o.modifiers.clear(); o.matrix_basis = at[o]
+    for o in hinges:
+        half = bpy.data.objects.new(o.name + ', lid half', baked[o].copy()); o.users_collection[0].objects.link(half); half.parent = pivot; half.matrix_basis = at[pivot].inverted() @ at[o]
+        for part, mesh, keep in ((o, baked[o], False), (half, half.data, True)):
+            bm = bmesh.new(); bm.from_mesh(mesh); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[v for v, m in zip(bm.verts, moves[o]) if m != keep], context='VERTS'); bm.to_mesh(mesh); bm.free(); baked[part] = mesh
+    for n in list(box.keys()): del box[n]
+    same = {}; total = 0
+    for o, me in baked.items():
+        kept = [i for i, m in enumerate(me.materials) if m]; mats = [me.materials[i] for i in kept]; index = [kept.index(p.material_index) for p in me.polygons]   # drop the empty slot
+        me.materials.clear()
+        for m in mats: me.materials.append(m)
+        me.polygons.foreach_set('material_index', index); me.name = o.name; bm = bmesh.new(); bm.from_mesh(me); gaps = sum(len(e.link_faces) != 2 for e in bm.edges); vol = bm.calc_volume(signed=True); bm.free(); total += len(me.polygons)
+        if gaps or vol <= 0: print('OPEN', level, o.name, gaps, vol)
+        print('BAKED', level, o.name, len(me.polygons), 'faces, gaps', gaps, 'ok' if not gaps and vol > 0 else 'FAULTY')
+        k = (len(me.vertices), tuple(round(c * 1e6) for v in me.vertices[:200] for c in v.co), len(me.polygons)); o.data = same.setdefault(k, me)   # identical nails share one mesh
+    for m in [m for m in bpy.data.materials if not m.library]: bpy.data.materials.remove(m)
+    for g in list(bpy.data.node_groups):
+        if not g.library: bpy.data.node_groups.remove(g)
+    bpy.data.orphans_purge(do_recursive=True); root.asset_mark(); key.users_collection[0].asset_mark(); save('Strongbox - ' + level); print('LEVEL', level, len(baked), 'objects', total, 'faces', len(same), 'shapes')

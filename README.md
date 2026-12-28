@@ -1,46 +1,103 @@
 # Strongbox
 
-A small iron-bound oak strongbox and its key, in the style of the early 1800s. Modelled in Blender for 4K close-ups.
+An adjustable iron-bound strongbox with a working lid, hinges, handles and lock, and a key that fits, in the style of the early 1800s. Made in Blender.
 
-![The strongbox, closed, with its key](images/strongbox-4k.jpg)
+![The strongbox, closed, with its key](images/preview.jpg)
 
 | | |
 |---|---|
-| ![Lock](images/lock.jpg) | ![Open](images/open.jpg) |
-| ![Handle and corner](images/end.jpg) | ![Back and hinges](images/back.jpg) |
+| ![The key in the lock](images/lock.jpg) | ![Open](images/open.jpg) |
+| ![Handle and corner irons](images/end.jpg) | ![Back and hinges](images/back.jpg) |
 
-## The model
+- **One control object:** change the size, open the lid or lift the handles from one place
+- **Everything stays separate:** each board, strap and nail is its own object, so you can select, swap or remove it
+- **Real geometry:** grain, hammer marks, worn edges and dents are modelled, not painted on
+- **Three detail levels:** for 4K close-ups, normal shots and backgrounds
+- **CC0:** free for anything, with no credit needed
 
-- **Size:** about 46 × 28 × 20 cm, modelled at real-world scale in metres
-- **Detail:** 122 separate mesh objects and about 2.6 million faces
-- **Made with:** Blender 5.3, with materials set up for Cycles
+## Quick start
+
+1. Download this repository, [wood-oak](https://github.com/StoryUniverseStudio/wood-oak) and [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) into the same folder, and keep the folder names. The box uses their textures, and shows up pink without them.
+2. Open one of the files below.
+
+| File | Use it for |
+|---|---|
+| `Strongbox.blend` | Changing the size or the materials, or animating every part |
+| `Strongbox - Hero.blend` | A fixed 46 cm box for close-ups |
+| `Strongbox - Standard.blend` | The same box for normal shots |
+| `Strongbox - Background.blend` | The same box for backgrounds |
+
+To use it in your own scene, link or append the **Strongbox** collection. The **Key** is a separate collection.
+
+Made and tested in Blender 5.3. Older versions haven't been tested.
+
+## Settings
+
+In `Strongbox.blend`, select the **Strongbox** empty, the small cube outline in the middle. Its settings are under **Object Properties > Custom Properties**.
+
+| Setting | What it does | Range |
+|---|---|---|
+| Length, Depth, Height | Resizes the boards and straps, and moves every fitting to match. Boards and ironwork keep their thickness | 40-160, 27-90 and 22-90 cm |
+| Lid angle | Opens the lid, and the hinges with it | 0 to 110° |
+| Handle swing | 0 hangs down | 0 to 180° |
+| Cover swing | Moves the keyhole cover. 90° clears the hole | -180 to 180° |
+| Detail | 1 Hero, 2 Standard, 3 Background | 1 to 3 |
+
+![Three sizes from the same file](images/sizes.jpg)
+
+**It opens at Standard.** Hero takes a few seconds to update, so set everything else first.
+
+## Changing the wood or metal
+
+Every piece shares one node group called **Strongbox finish**. Select any piece, open that group in the Geometry Nodes editor, and choose a different material in **Wood**, **End grain** or **Metal**. The whole box changes.
+
+Your material should use the UV map `UVMap`, where one unit is 1 metre and grain runs along U.
+
+## Ready-made files
+
+- **To open the lid,** rotate the **Lid pivot** empty on X. -105° is fully open. The moving half of each hinge follows.
+- **To move the box,** move the **Strongbox** empty.
+- The size, handles and keyhole cover are fixed.
+
+| Level | Faces | Textures |
+|---|---|---|
+| Hero | About 2.65 million | 8K |
+| Standard | About 104,000 | 4K |
+| Background | About 6,900 | 1K |
+
+![Hero, Standard and Background](images/detail-levels.jpg)
+
+## Good to know
+
+- **The dirt is live** in `Strongbox.blend`. It follows the ironwork, so moving a strap moves its stains. It's off at Background.
+- **Number of nails:** this stays the same at every size, so on a very large chest you may want to add more.
+- **The lock has no working parts inside.** There is a plate on the inside of the front board.
 
 ## The parts
 
-This file assembles parts from other repositories, so each part can be reused or improved on its own.
+This repository holds only the instructions for fitting the parts together. Each part has its own repository, where it can be used or improved.
 
 | Repository | Version | Used here |
 |---|---|---|
-| [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) | v1.0.0 | All ironwork |
-| [aged-oak](https://github.com/StoryUniverseStudio/aged-oak) | v1.0.0 | All timber |
-| [rose-head-nail](https://github.com/StoryUniverseStudio/rose-head-nail) | v1.0.0 | 73 nails |
-| [oak-board](https://github.com/StoryUniverseStudio/oak-board) | v1.0.0 | 14 boards and battens |
-| [iron-strap](https://github.com/StoryUniverseStudio/iron-strap) | v1.0.0 | 2 |
-| [corner-iron](https://github.com/StoryUniverseStudio/corner-iron) | v1.0.0 | 8 |
-| [strap-hinge](https://github.com/StoryUniverseStudio/strap-hinge) | v1.0.0 | 2 |
-| [drop-handle](https://github.com/StoryUniverseStudio/drop-handle) | v1.0.0 | 2 |
-| [box-lock](https://github.com/StoryUniverseStudio/box-lock) | v1.0.0 | 1 |
-| [iron-key](https://github.com/StoryUniverseStudio/iron-key) | v1.0.0 | 1 |
+| [wooden-board](https://github.com/StoryUniverseStudio/wooden-board) | 1.2.1 | 10 boards for the box, 4 for the lid |
+| [metal-sheet](https://github.com/StoryUniverseStudio/metal-sheet) | 1.1.0 | The plate behind the lock |
+| [metal-strap](https://github.com/StoryUniverseStudio/metal-strap) | 1.2.0 | 2 body straps, 2 lid straps, 8 corner irons and the hasp |
+| [metal-hinge](https://github.com/StoryUniverseStudio/metal-hinge) | 1.0.1 | 2 hinges |
+| [metal-handle](https://github.com/StoryUniverseStudio/metal-handle) | 1.0.0 | 2 handles |
+| [metal-lock](https://github.com/StoryUniverseStudio/metal-lock) | 1.0.0 | The lock and the keyhole cutter |
+| [metal-key](https://github.com/StoryUniverseStudio/metal-key) | 1.0.0 | The key |
+| [metal-fastener](https://github.com/StoryUniverseStudio/metal-fastener) | 1.0.1 | 77 nails |
+| [wood-oak](https://github.com/StoryUniverseStudio/wood-oak) | 1.0.3 | All the timber |
+| [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) | 1.1.1 | All the ironwork |
+| [weathering](https://github.com/StoryUniverseStudio/weathering) | 1.0.1 | The dirt around the ironwork |
 
-Clone them all into the same parent folder, side by side with this one, and keep the folder names. If a folder is missing, those parts won't show.
+## Rebuilding the files
 
-## How to use it
+The scripts are in `source`. Clone all the repositories above into folders beside this one, then run this from here:
 
-1. Open `Strongbox.blend`, or link the `Strongbox` collection into your own scene.
-2. To open the lid, rotate the `Lid pivot` empty on X. `-105°` is fully open.
-3. To move the whole box, move the `Strongbox` empty. The key is a separate object.
-
-No lights or camera are included. The grime is live: each board has a **Contact grime** modifier that follows the ironwork around it, so moving a strap moves its dirt.
+```
+blender -b --factory-startup --python-exit-code 1 -P source/build.py
+```
 
 ## Textures
 
@@ -52,7 +109,7 @@ All three texture sets were made by [ambientCG](https://ambientcg.com/) and rele
 | Boards | Wood 049 | [ambientCG](https://ambientcg.com/a/Wood049) | [CC0 Textures](https://cc0-textures.com/t/cc0t-wood-049) | [8K JPG](https://ambientcg.com/get?file=Wood049_8K-JPG.zip) |
 | Board ends | Tree End 003 | [ambientCG](https://ambientcg.com/a/TreeEnd003) | [CC0 Textures](https://cc0-textures.com/t/cc0t-tree-end-003) | [4K JPG](https://ambientcg.com/get?file=TreeEnd003_4K-JPG.zip) |
 
-The image files are in [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) and [aged-oak](https://github.com/StoryUniverseStudio/aged-oak).
+The image files are in [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) and [wood-oak](https://github.com/StoryUniverseStudio/wood-oak).
 
 See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their terms.
 
@@ -60,9 +117,14 @@ See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their te
 
 This model was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
 
-- **What the AI did:** wrote the Blender Python script that generates the geometry, UVs, wear, grime and materials, chose the textures, rendered the previews and wrote this readme.
-- **What a person did:** directed the work, set the quality target, and reviewed and approved the result.
+- **What the AI did:** wrote the Blender Python scripts that build the parts and fit them together, set up the materials, chose the textures, rendered the pictures and wrote this readme.
+- **What a person did:** directed the work, set the quality target and reviewed the results.
 - **What isn't from this process:** the texture images, which are ambientCG's work, as credited above.
+
+## Versions
+
+- **2.0.0:** rebuilt from adjustable parts, with one control object, working hinges and three detail levels
+- **1.0.0:** first version, in one fixed size
 
 ## Licence
 
