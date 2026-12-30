@@ -6,14 +6,32 @@
     {"name": "Length", "as": "L", "default": 0.46, "min": 0.4, "max": 1.6, "unit": "m", "about": "Left to right"},
     {"name": "Depth", "as": "D", "default": 0.28, "min": 0.27, "max": 0.9, "unit": "m", "about": "Front to back"},
     {"name": "Height", "as": "H", "default": 0.2275, "min": 0.22, "max": 0.9, "unit": "m", "about": "From the ground to the top of the lid"},
-    {"name": "Lid angle", "as": "A", "default": 0.0, "min": 0, "max": 1.919862, "unit": "rad", "about": "0 is closed"},
-    {"name": "Hasp angle", "as": "P", "default": 0.0, "min": 0, "max": 4.45059, "unit": "rad", "about": "0 is closed. Lift it before opening the lid"},
+    {"name": "Lid angle", "as": "A", "default": 0.0, "min": 0, "max": 1.919862, "unit": "rad", "about": "0 is closed", "motion": true},
+    {"name": "Hasp angle", "as": "P", "default": 0.0, "min": 0, "max": 4.45059, "unit": "rad", "about": "0 is closed. Lift it before opening the lid", "motion": true},
     {"name": "Locked", "as": "K", "default": 1.0, "min": 0, "max": 1, "about": "1 holds the hasp, 0 lets it go"},
     {"name": "Handle swing", "as": "S", "default": 0.0, "min": 0, "max": 3.141593, "unit": "rad", "about": "0 hangs down"},
     {"name": "Cover swing", "as": "C", "default": 0.0, "min": -3.141593, "max": 3.141593, "unit": "rad", "about": "0 hangs over the keyhole. 90 degrees clears it"},
     {"name": "Staining", "as": "W", "default": 1.0, "min": 0, "max": 1, "about": "How much the metal has stained the wood. Iron stains it a lot, and brass much less"},
-    {"name": "Detail", "as": "V", "default": 2, "min": 1, "max": 3, "about": "1 Hero, 2 Standard, 3 Background"}
+    {"name": "Detail", "as": "V", "default": 2, "min": 1, "max": 3, "about": "How fine the shapes are", "choices": [{"value": 1, "name": "Hero"}, {"value": 2, "name": "Standard"}, {"value": 3, "name": "Background"}]}
   ],
+  "uses": {
+    "brass": "github:StoryUniverseStudio/brass",
+    "forged-iron": "github:StoryUniverseStudio/forged-iron",
+    "metal-fastener": "github:StoryUniverseStudio/metal-fastener",
+    "metal-handle": "github:StoryUniverseStudio/metal-handle",
+    "metal-hasp": "github:StoryUniverseStudio/metal-hasp",
+    "metal-hinge": "github:StoryUniverseStudio/metal-hinge",
+    "metal-key": "github:StoryUniverseStudio/metal-key",
+    "metal-lock": "github:StoryUniverseStudio/metal-lock",
+    "metal-sheet": "github:StoryUniverseStudio/metal-sheet",
+    "metal-strap": "github:StoryUniverseStudio/metal-strap",
+    "stain-strength": "github:StoryUniverseStudio/stain-strength",
+    "weathering": "github:StoryUniverseStudio/weathering",
+    "wood-oak": "github:StoryUniverseStudio/wood-oak",
+    "wood-pine": "github:StoryUniverseStudio/wood-pine",
+    "wood-rosewood": "github:StoryUniverseStudio/wood-rosewood",
+    "wooden-board": "github:StoryUniverseStudio/wooden-board"
+  },
   "parts": {
     "Wooden board": "wooden-board/Wooden board",
     "Contact grime": "weathering/Weathering",
@@ -52,7 +70,7 @@
   ],
   "places": [
     {"name": "Lid pivot", "at": [0, "=D/2+0.005175", "=H-0.023"], "turn": ["=-A", 0, 0]},
-    {"name": "Hasp pivot", "on": "Lid pivot", "at": [0, "=-(D/2+0.006)-0.005675-(D/2+0.005175)", "=H+0.005675-(H-0.023)"]}
+    {"name": "Hasp pivot", "on": "Lid pivot", "at": [0, "=-(D/2+0.006)-0.005675-(D/2+0.005175)", "=H+0.005675-(H-0.023)"], "turn": ["=-P", 0, 0]}
   ],
   "pieces": [
     {

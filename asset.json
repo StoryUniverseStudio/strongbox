@@ -1,10 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.4.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.6.0/asset.schema.json",
   "schema": 1,
   "name": "strongbox",
   "title": "Strongbox",
   "description": "An adjustable iron-bound strongbox with a working lid, hinges, handles, hasp and lock, and a key that fits, in the style of the early 1800s.",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/strongbox",
@@ -28,7 +28,7 @@
       "StoryUniverseStudio/wooden-board": "1.4.0"
     },
     "build": {
-      "StoryUniverseStudio/asset-format": "1.5.1",
+      "StoryUniverseStudio/asset-format": "1.6.1",
       "StoryUniverseStudio/brass": "1.0.2",
       "StoryUniverseStudio/forged-iron": "1.1.3",
       "StoryUniverseStudio/metal-fastener": "1.0.3",
@@ -104,7 +104,15 @@
             "max": 1.0,
             "description": "How much the metal has stained the wood. Iron stains it a lot, and brass much less"
           },
-          {"name": "Detail", "type": "integer", "default": 2, "min": 1, "max": 3, "description": "1 Hero, 2 Standard, 3 Background"},
+          {
+            "name": "Detail",
+            "type": "integer",
+            "default": 2,
+            "min": 1,
+            "max": 3,
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "How fine the shapes are. 1 Hero, 2 Standard, 3 Background"
+          },
           {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
         ]
       }

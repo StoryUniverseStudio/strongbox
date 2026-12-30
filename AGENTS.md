@@ -15,8 +15,8 @@ An assembly, not a single model. About 110 separate objects follow one control o
 ## What to rely on
 
 - **Origin:** the **Strongbox** empty is on the ground, in the middle of the body. The front faces -Y. Move, turn or scale the box with it.
-- **Lid pivot:** the lid turns on X around the hinge pins. In `Strongbox.blend` it is driven, so set Lid angle. In a ready-made version, rotate the empty: -105 degrees is open.
-- **The hasp** must be lifted before the lid opens, or its loop goes through the lock plate. Nothing enforces this. In a ready-made version, rotate **Hasp pivot** on X. With the lid open, it can hang at 0.
+- **Lid pivot:** the lid turns on X around the hinge pins. In `Strongbox.blend` it is driven, so set Lid angle. In a ready-made version, rotate the empty: -110 degrees is fully open. Its `motion` property gives the limits.
+- **The hasp** must be lifted before the lid opens, or its loop goes through the lock plate. Nothing enforces this. In a ready-made version, rotate **Hasp pivot** on X, within its `motion` limits. With the lid open, it can hang at 0.
 - **Collections:** Body timber, Body ironwork, Body nails, Fittings, Lid timber, Lid ironwork and Lid nails, all inside **Strongbox**.
 - **Detail** is 1, 2 or 3 on the control. The recipe adds 1, because the parts store their Detail menus as 2, 3 and 4.
 - **Materials** are set on each piece: `Oak`, `Oak end grain` and `Forged iron`. Other looks are in `ready_made` in the recipe, with `swap_materials`.
