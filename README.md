@@ -25,7 +25,15 @@ An adjustable iron-bound strongbox with a working lid, hinges, handles, hasp and
 
 ## Quick start
 
-1. Download this repository and the materials for the look you want into the same folder, and keep the folder names. The box shows up pink without them. [asset-format](https://github.com/StoryUniverseStudio/asset-format) has a tool that downloads them all.
+1. The parts and materials come from other repositories, so those folders have to sit beside this one. This gets everything, at the right versions:
+
+   ```
+   git clone https://github.com/StoryUniverseStudio/asset-format
+   git clone https://github.com/StoryUniverseStudio/strongbox
+   python3 asset-format/asset_tool.py fetch strongbox
+   ```
+
+   The ready-made boxes only need the materials for their look:
 
    | Look | Materials |
    |---|---|
@@ -64,6 +72,7 @@ In `Strongbox.blend`, select the **Strongbox** empty, the small cube outline in 
 | Cover swing | Moves the keyhole cover. 90° clears the hole | -180 to 180° |
 | Staining | How much the metal has stained the wood. Use 1 for iron and about 0.3 for brass | 0 to 1 |
 | Detail | 1 Hero, 2 Standard, 3 Background | 1 to 3 |
+| Shown | 0 hides the whole box | 0 or 1 |
 
 **It opens at Standard.** Hero takes a few seconds to update, so set everything else first.
 
@@ -102,21 +111,21 @@ This repository holds only the instructions for fitting the parts together. Each
 
 | Repository | Version | Used here |
 |---|---|---|
-| [wooden-board](https://github.com/StoryUniverseStudio/wooden-board) | 1.2.2 | 10 boards for the box, 4 for the lid |
-| [metal-sheet](https://github.com/StoryUniverseStudio/metal-sheet) | 1.2.1 | The plate behind the lock |
-| [metal-strap](https://github.com/StoryUniverseStudio/metal-strap) | 1.2.1 | 2 body straps, 2 lid straps and 8 corner irons |
-| [metal-hinge](https://github.com/StoryUniverseStudio/metal-hinge) | 1.0.2 | 2 hinges |
-| [metal-hasp](https://github.com/StoryUniverseStudio/metal-hasp) | 1.0.1 | The hasp |
-| [metal-handle](https://github.com/StoryUniverseStudio/metal-handle) | 1.0.1 | 2 handles |
-| [metal-lock](https://github.com/StoryUniverseStudio/metal-lock) | 1.1.1 | The lock, and the cutters that make room for it |
-| [metal-key](https://github.com/StoryUniverseStudio/metal-key) | 1.0.1 | The key |
-| [metal-fastener](https://github.com/StoryUniverseStudio/metal-fastener) | 1.0.2 | 76 nails |
-| [wood-oak](https://github.com/StoryUniverseStudio/wood-oak) | 1.0.4 | The oak timber |
-| [wood-pine](https://github.com/StoryUniverseStudio/wood-pine) | 1.0.1 | The pine timber |
-| [wood-rosewood](https://github.com/StoryUniverseStudio/wood-rosewood) | 1.0.1 | The rosewood timber |
-| [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) | 1.1.2 | The ironwork |
-| [brass](https://github.com/StoryUniverseStudio/brass) | 1.0.1 | The brass on the rosewood box |
-| [weathering](https://github.com/StoryUniverseStudio/weathering) | 1.0.2 | The dirt around the ironwork |
+| [wooden-board](https://github.com/StoryUniverseStudio/wooden-board) | 1.4.0 | 10 boards for the box, 4 for the lid |
+| [metal-sheet](https://github.com/StoryUniverseStudio/metal-sheet) | 1.2.2 | The plate behind the lock |
+| [metal-strap](https://github.com/StoryUniverseStudio/metal-strap) | 1.3.0 | 2 body straps, 2 lid straps and 8 corner irons |
+| [metal-hinge](https://github.com/StoryUniverseStudio/metal-hinge) | 1.1.0 | 2 hinges |
+| [metal-hasp](https://github.com/StoryUniverseStudio/metal-hasp) | 1.1.0 | The hasp |
+| [metal-handle](https://github.com/StoryUniverseStudio/metal-handle) | 1.1.0 | 2 handles |
+| [metal-lock](https://github.com/StoryUniverseStudio/metal-lock) | 1.2.0 | The lock, and the cutters that make room for it |
+| [metal-key](https://github.com/StoryUniverseStudio/metal-key) | 1.1.0 | The key |
+| [metal-fastener](https://github.com/StoryUniverseStudio/metal-fastener) | 1.0.3 | 76 nails |
+| [wood-oak](https://github.com/StoryUniverseStudio/wood-oak) | 1.0.5 | The oak timber |
+| [wood-pine](https://github.com/StoryUniverseStudio/wood-pine) | 1.0.2 | The pine timber |
+| [wood-rosewood](https://github.com/StoryUniverseStudio/wood-rosewood) | 1.0.2 | The rosewood timber |
+| [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) | 1.1.3 | The ironwork |
+| [brass](https://github.com/StoryUniverseStudio/brass) | 1.0.2 | The brass on the rosewood box |
+| [weathering](https://github.com/StoryUniverseStudio/weathering) | 1.1.1 | The dirt around the ironwork |
 
 ## Rebuilding the files
 
@@ -155,6 +164,7 @@ This model was made with AI assistance, using **Claude Opus 5.6** by [Anthropic]
 
 ## Versions
 
+- **2.2.0:** `Strongbox.blend` links to its parts instead of holding copies, so it needs their folders beside it too. Settings can now be changed where it is linked into another file. New **Shown** setting, which hides everything. It looks the same as before
 - **2.1.1:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **2.1.0:** adds pine and rosewood boxes, and the Staining setting
 - **2.0.1:** adds asset.json, which lists the version and what this needs

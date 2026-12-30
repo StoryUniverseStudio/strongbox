@@ -12,6 +12,7 @@ CONTROLS = {   # name: (default, lowest, highest, kind, short name used in formu
     'Cover swing': (0., -math.pi, math.pi, 'ANGLE', 'C', '0 hangs over the keyhole. 90 degrees clears it'),
     'Staining': (1., 0., 1., 'FACTOR', 'W', 'How much the metal has stained the wood. Iron stains it a lot, and brass much less'),
     'Detail': (2, 1, 3, 'NONE', 'V', '1 Hero, 2 Standard, 3 Background'),
+    'Shown': (1, 0, 1, 'NONE', 'Z', '0 hides all of it'),
 }
 # formulas, in metres. The front faces -Y and the ground is Z = 0
 T = .0224                                    # thickness of the main boards
@@ -71,7 +72,7 @@ def build(parts, mats, scene):
     box = bpy.data.objects.new('Strongbox', None); box.empty_display_type = 'CUBE'; box.empty_display_size = .03; root.objects.link(box)
     for n, (v, lo, hi, kind, _, tip) in CONTROLS.items():
         box[n] = v; ui = box.id_properties_ui(n)
-        ui.update(min=lo, max=hi, soft_min=lo, soft_max=hi, description=tip, default=v, **({} if kind in ('NONE', 'FACTOR') else {'subtype': kind, 'precision': 3 if kind == 'DISTANCE' else 1}))
+        ui.update(min=lo, max=hi, soft_min=lo, soft_max=hi, description=tip, default=v, **({} if kind in ('NONE', 'FACTOR') else {'subtype': kind, 'precision': 3 if kind == 'DISTANCE' else 1})); box.property_overridable_library_set(f'["{n}"]', True)   # so that changes made where this is linked are kept
     short = {c[4]: n for n, c in CONTROLS.items()}
 
     def drive(o, path, formula, i=-1):
@@ -171,4 +172,5 @@ def build(parts, mats, scene):
     for c in ('Body', 'Lid'):
         for o in cols[c + ' ironwork'].objects: effect(o, 'Nail rust', Nails=cols[c + ' nails'])
     for o in [q for q in bpy.data.objects if q.type == 'MESH' and q not in (cut, pocket) and q.modifiers and (q.parent in (box, pivot) or q == key)]: o.modifiers.new('Finish', 'NODES').node_group = look
+    for o in [q for c in root.children for q in c.objects if q not in (cut, pocket)]: drive(o, 'hide_render', '1 - Z'); drive(o, 'hide_viewport', '1 - Z')
     return box, pivot, key, root

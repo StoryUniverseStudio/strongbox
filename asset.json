@@ -1,53 +1,159 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
   "schema": 1,
   "name": "strongbox",
   "title": "Strongbox",
   "description": "An adjustable iron-bound strongbox with a working lid, hinges, handles, hasp and lock, and a key that fits, in the style of the early 1800s.",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/strongbox",
-  "tags": [
-    "1800s",
-    "box",
-    "chest",
-    "container",
-    "iron",
-    "lock",
-    "oak",
-    "pine",
-    "rosewood",
-    "storage"
-  ],
+  "tags": ["1800s", "box", "chest", "container", "iron", "lock", "oak", "pine", "rosewood", "storage"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
+  "blender": {"tested": "5.3"},
   "dependencies": {
     "open": {
-      "StoryUniverseStudio/wood-oak": "1.0.4",
-      "StoryUniverseStudio/forged-iron": "1.1.2",
-      "StoryUniverseStudio/wood-pine": "1.0.1",
-      "StoryUniverseStudio/wood-rosewood": "1.0.1",
-      "StoryUniverseStudio/brass": "1.0.1"
+      "StoryUniverseStudio/brass": "1.0.2",
+      "StoryUniverseStudio/forged-iron": "1.1.3",
+      "StoryUniverseStudio/metal-fastener": "1.0.3",
+      "StoryUniverseStudio/metal-handle": "1.1.0",
+      "StoryUniverseStudio/metal-hasp": "1.1.0",
+      "StoryUniverseStudio/metal-hinge": "1.1.0",
+      "StoryUniverseStudio/metal-key": "1.1.0",
+      "StoryUniverseStudio/metal-lock": "1.2.0",
+      "StoryUniverseStudio/metal-sheet": "1.2.2",
+      "StoryUniverseStudio/metal-strap": "1.3.0",
+      "StoryUniverseStudio/weathering": "1.1.1",
+      "StoryUniverseStudio/wood-oak": "1.0.5",
+      "StoryUniverseStudio/wood-pine": "1.0.2",
+      "StoryUniverseStudio/wood-rosewood": "1.0.2",
+      "StoryUniverseStudio/wooden-board": "1.4.0"
     },
     "build": {
-      "StoryUniverseStudio/wooden-board": "1.2.2",
-      "StoryUniverseStudio/metal-sheet": "1.2.1",
-      "StoryUniverseStudio/metal-strap": "1.2.1",
-      "StoryUniverseStudio/metal-hinge": "1.0.2",
-      "StoryUniverseStudio/metal-hasp": "1.0.1",
-      "StoryUniverseStudio/metal-handle": "1.0.1",
-      "StoryUniverseStudio/metal-lock": "1.1.1",
-      "StoryUniverseStudio/metal-key": "1.0.1",
-      "StoryUniverseStudio/metal-fastener": "1.0.2",
-      "StoryUniverseStudio/weathering": "1.0.2",
-      "StoryUniverseStudio/wood-oak": "1.0.4",
-      "StoryUniverseStudio/forged-iron": "1.1.2",
-      "StoryUniverseStudio/wood-pine": "1.0.1",
-      "StoryUniverseStudio/wood-rosewood": "1.0.1",
-      "StoryUniverseStudio/brass": "1.0.1"
+      "StoryUniverseStudio/brass": "1.0.2",
+      "StoryUniverseStudio/forged-iron": "1.1.3",
+      "StoryUniverseStudio/metal-fastener": "1.0.3",
+      "StoryUniverseStudio/metal-handle": "1.1.0",
+      "StoryUniverseStudio/metal-hasp": "1.1.0",
+      "StoryUniverseStudio/metal-hinge": "1.1.0",
+      "StoryUniverseStudio/metal-key": "1.1.0",
+      "StoryUniverseStudio/metal-lock": "1.2.0",
+      "StoryUniverseStudio/metal-sheet": "1.2.2",
+      "StoryUniverseStudio/metal-strap": "1.3.0",
+      "StoryUniverseStudio/weathering": "1.1.1",
+      "StoryUniverseStudio/wood-oak": "1.0.5",
+      "StoryUniverseStudio/wood-pine": "1.0.2",
+      "StoryUniverseStudio/wood-rosewood": "1.0.2",
+      "StoryUniverseStudio/wooden-board": "1.4.0"
     }
+  },
+  "interface": {
+    "offers": [
+      {"name": "Key", "kind": "collection", "file": "Strongbox.blend"},
+      {
+        "name": "Strongbox",
+        "kind": "collection",
+        "file": "Strongbox.blend",
+        "settings": [
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.46, "min": 0.4, "max": 1.6, "description": "Left to right"},
+          {"name": "Depth", "type": "number", "unit": "m", "default": 0.28, "min": 0.27, "max": 0.9, "description": "Front to back"},
+          {
+            "name": "Height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.2275,
+            "min": 0.22,
+            "max": 0.9,
+            "description": "From the ground to the top of the lid"
+          },
+          {"name": "Lid angle", "type": "number", "unit": "rad", "default": 0.0, "min": 0.0, "max": 1.91986, "description": "0 is closed"},
+          {
+            "name": "Hasp angle",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 4.45059,
+            "description": "0 is closed. Lift it before opening the lid"
+          },
+          {"name": "Locked", "type": "number", "default": 1.0, "min": 0.0, "max": 1.0, "description": "1 holds the hasp, 0 lets it go"},
+          {
+            "name": "Handle swing",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 3.14159,
+            "description": "0 hangs down"
+          },
+          {
+            "name": "Cover swing",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.0,
+            "min": -3.14159,
+            "max": 3.14159,
+            "description": "0 hangs over the keyhole. 90 degrees clears it"
+          },
+          {
+            "name": "Staining",
+            "type": "number",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How much the metal has stained the wood. Iron stains it a lot, and brass much less"
+          },
+          {"name": "Detail", "type": "integer", "default": 2, "min": 1, "max": 3, "description": "1 Hero, 2 Standard, 3 Background"},
+          {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
+        ]
+      }
+    ],
+    "ready_made": [
+      {
+        "file": "Strongbox - Hero.blend",
+        "level": "Hero",
+        "items": [{"name": "Key", "size": [0.1095, 0.0536, 0.0129]}, {"name": "Strongbox", "size": [0.4895, 0.3077, 0.2384]}]
+      },
+      {
+        "file": "Strongbox - Standard.blend",
+        "level": "Standard",
+        "items": [{"name": "Key", "size": [0.1094, 0.0533, 0.0127]}, {"name": "Strongbox", "size": [0.4894, 0.3076, 0.2382]}]
+      },
+      {
+        "file": "Strongbox pine - Hero.blend",
+        "level": "Hero",
+        "items": [{"name": "Key", "size": [0.1095, 0.0536, 0.0129]}, {"name": "Strongbox", "size": [0.4895, 0.3077, 0.2384]}]
+      },
+      {
+        "file": "Strongbox - Background.blend",
+        "level": "Background",
+        "items": [{"name": "Key", "size": [0.1085, 0.0521, 0.0128]}, {"name": "Strongbox", "size": [0.4891, 0.3075, 0.2378]}]
+      },
+      {
+        "file": "Strongbox pine - Standard.blend",
+        "level": "Standard",
+        "items": [{"name": "Key", "size": [0.1094, 0.0533, 0.0127]}, {"name": "Strongbox", "size": [0.4894, 0.3076, 0.2382]}]
+      },
+      {
+        "file": "Strongbox rosewood - Hero.blend",
+        "level": "Hero",
+        "items": [{"name": "Key", "size": [0.1095, 0.0536, 0.0129]}, {"name": "Strongbox", "size": [0.4895, 0.3077, 0.2384]}]
+      },
+      {
+        "file": "Strongbox pine - Background.blend",
+        "level": "Background",
+        "items": [{"name": "Key", "size": [0.1085, 0.0521, 0.0128]}, {"name": "Strongbox", "size": [0.4891, 0.3075, 0.2378]}]
+      },
+      {
+        "file": "Strongbox rosewood - Standard.blend",
+        "level": "Standard",
+        "items": [{"name": "Key", "size": [0.1094, 0.0533, 0.0127]}, {"name": "Strongbox", "size": [0.4894, 0.3076, 0.2382]}]
+      },
+      {
+        "file": "Strongbox rosewood - Background.blend",
+        "level": "Background",
+        "items": [{"name": "Key", "size": [0.1085, 0.0521, 0.0128]}, {"name": "Strongbox", "size": [0.4891, 0.3075, 0.2378]}]
+      }
+    ]
   }
 }

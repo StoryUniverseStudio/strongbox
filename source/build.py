@@ -27,15 +27,14 @@ def load(base, path, kind, names, link):
 
 def fresh(textures):   # textures: '' for full size, or ' - 4K' or ' - 1K'
     bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.unit_settings.system = 'METRIC'; s.unit_settings.length_unit = 'MILLIMETERS'; parts = {}
-    for path, names in PARTS.items(): parts |= load(BESIDE, path, 'node_groups', names, False)
-    for g in bpy.data.node_groups:
-        if g.asset_data: g.asset_clear()
+    for path, names in PARTS.items(): parts |= load(BESIDE, path, 'node_groups', names, True)   # linked, so a part is only stored once
     near = os.path.dirname(OUT)   # materials stay linked, so the pictures are only stored once
     wood = load(near, 'wood-oak/Oak wood' + textures, 'materials', ['Oak', 'Oak end grain'], True); iron = load(near, 'forged-iron/Forged iron' + textures, 'materials', ['Forged iron'], True)
     return s, *model.build(parts, {'Wood': wood['Oak'], 'End grain': wood['Oak end grain'], 'Metal': iron['Forged iron']}, s)
 
 
-def save(name): bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, name + '.blend'), compress=True, relative_remap=True)
+def drop_unused(): bpy.data.orphans_purge(do_recursive=True); [bpy.data.libraries.remove(x) for x in list(bpy.data.libraries) if not x.users_id]
+def save(name): bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, name + '.blend'), compress=True, relative_remap=True)
 
 
 def wrong_drivers(): return [o.name for o in bpy.data.objects if o.animation_data for f in o.animation_data.drivers if not f.driver.is_valid or not f.driver.is_simple_expression]
@@ -82,7 +81,7 @@ for level, number, textures in (('Hero', 1, ''), ('Standard', 2, ' - 4K'), ('Bac
     for m in [m for m in bpy.data.materials if not m.library]: bpy.data.materials.remove(m)
     for g in list(bpy.data.node_groups):
         if not g.library: bpy.data.node_groups.remove(g)
-    bpy.data.orphans_purge(do_recursive=True); root.asset_mark(); key.users_collection[0].asset_mark(); save('Strongbox - ' + level); print('LEVEL', level, len(baked), 'objects', total, 'faces', len(same), 'shapes')
+    drop_unused(); root.asset_mark(); key.users_collection[0].asset_mark(); save('Strongbox - ' + level); print('LEVEL', level, len(baked), 'objects', total, 'faces', len(same), 'shapes')
 
 for look, (wood, name, metal, metal_name, stained) in LOOKS.items():
     if look not in only: continue
@@ -97,10 +96,10 @@ for look, (wood, name, metal, metal_name, stained) in LOOKS.items():
             for slot, m in zip(o.material_slots, o.data.materials): slot.link = 'OBJECT'; slot.material = new[m.name]
         box = bpy.data.objects['Strongbox']
         if stained < 1 and level != 'Background':
-            box['Staining'] = stained; box.id_properties_ui('Staining').update(min=0., max=1., soft_min=0., soft_max=1., default=stained, description=model.CONTROLS['Staining'][5]); less = model.staining()
+            box['Staining'] = stained; box.id_properties_ui('Staining').update(min=0., max=1., soft_min=0., soft_max=1., default=stained, description=model.CONTROLS['Staining'][5]); box.property_overridable_library_set('["Staining"]', True); less = model.staining()
             for o in objects:
                 if 'stain' in o.data.attributes: model.stain(o, less, box)
         for me in copies: bpy.data.meshes.remove(me)
-        bpy.data.orphans_purge(do_recursive=True); own = [m.name for m in [*bpy.data.meshes, *bpy.data.materials] if not m.library]
+        drop_unused(); own = [m.name for m in [*bpy.data.meshes, *bpy.data.materials] if not m.library]
         if own or wrong_drivers(): sys.exit(f'{look} {level} has its own shapes or materials, or broken drivers: {own[:5]}')
         save(f'Strongbox {look} - {level}'); print('LOOK', look, level, len(objects), 'objects')

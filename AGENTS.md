@@ -32,7 +32,7 @@ bpy.context.view_layer.update()
 
 - **Call `update_tag()`** after setting values from a script, or nothing moves.
 - Units are metres, and angles are radians. Scripts can go past the limits in the readme, but parts will collide.
-- **Materials are linked** from the folders listed under `open` in `asset.json`, so keep those beside this one.
+- **Keep the folders** listed under `open` in `asset.json` beside this one, or its parts and materials are missing.
 
 ## What to rely on
 
@@ -48,6 +48,8 @@ bpy.context.view_layer.update()
 
 ## Known traps
 
+- **Everything is linked, not copied.** To change a part, change its own repository. Then rebuild here, because the ready-made files hold finished shapes.
+- **To use it inside something else,** link its collection and make a library override, with `collection.override_hierarchy_create(scene, view_layer, do_fully_editable=True)`. Changed settings are then kept. To hide it, set or drive **Shown** on its control object. Drivers added to its other pieces are lost when the file is saved.
 - **The pine and rosewood files need the oak files** beside them. After rebuilding an oak file, rebuild `pine` and `rosewood` too, because they find meshes by name.
 - **Drivers must stay simple.** Use only names, numbers, `min`, `max` and basic arithmetic. Anything else needs script permission, and stops working on other people's computers.
 - **Lid nails and ironwork** must stay in the Lid collections. The dirt looks at those collections, so a lid part in a Body collection would drag stains around as the lid opens.
