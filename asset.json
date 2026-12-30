@@ -1,10 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.4.0/asset.schema.json",
   "schema": 1,
   "name": "strongbox",
   "title": "Strongbox",
   "description": "An adjustable iron-bound strongbox with a working lid, hinges, handles, hasp and lock, and a key that fits, in the style of the early 1800s.",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/strongbox",
@@ -13,7 +13,6 @@
   "blender": {"tested": "5.3"},
   "dependencies": {
     "open": {
-      "StoryUniverseStudio/brass": "1.0.2",
       "StoryUniverseStudio/forged-iron": "1.1.3",
       "StoryUniverseStudio/metal-fastener": "1.0.3",
       "StoryUniverseStudio/metal-handle": "1.1.0",
@@ -23,13 +22,13 @@
       "StoryUniverseStudio/metal-lock": "1.2.0",
       "StoryUniverseStudio/metal-sheet": "1.2.2",
       "StoryUniverseStudio/metal-strap": "1.3.0",
+      "StoryUniverseStudio/stain-strength": "1.0.0",
       "StoryUniverseStudio/weathering": "1.1.1",
       "StoryUniverseStudio/wood-oak": "1.0.5",
-      "StoryUniverseStudio/wood-pine": "1.0.2",
-      "StoryUniverseStudio/wood-rosewood": "1.0.2",
       "StoryUniverseStudio/wooden-board": "1.4.0"
     },
     "build": {
+      "StoryUniverseStudio/asset-format": "1.5.1",
       "StoryUniverseStudio/brass": "1.0.2",
       "StoryUniverseStudio/forged-iron": "1.1.3",
       "StoryUniverseStudio/metal-fastener": "1.0.3",
@@ -40,6 +39,7 @@
       "StoryUniverseStudio/metal-lock": "1.2.0",
       "StoryUniverseStudio/metal-sheet": "1.2.2",
       "StoryUniverseStudio/metal-strap": "1.3.0",
+      "StoryUniverseStudio/stain-strength": "1.0.0",
       "StoryUniverseStudio/weathering": "1.1.1",
       "StoryUniverseStudio/wood-oak": "1.0.5",
       "StoryUniverseStudio/wood-pine": "1.0.2",
@@ -47,6 +47,7 @@
       "StoryUniverseStudio/wooden-board": "1.4.0"
     }
   },
+  "recipes": ["Strongbox.json"],
   "interface": {
     "offers": [
       {"name": "Key", "kind": "collection", "file": "Strongbox.blend"},
@@ -106,53 +107,6 @@
           {"name": "Detail", "type": "integer", "default": 2, "min": 1, "max": 3, "description": "1 Hero, 2 Standard, 3 Background"},
           {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
         ]
-      }
-    ],
-    "ready_made": [
-      {
-        "file": "Strongbox - Hero.blend",
-        "level": "Hero",
-        "items": [{"name": "Key", "size": [0.1095, 0.0536, 0.0129]}, {"name": "Strongbox", "size": [0.4895, 0.3077, 0.2384]}]
-      },
-      {
-        "file": "Strongbox - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Key", "size": [0.1094, 0.0533, 0.0127]}, {"name": "Strongbox", "size": [0.4894, 0.3076, 0.2382]}]
-      },
-      {
-        "file": "Strongbox pine - Hero.blend",
-        "level": "Hero",
-        "items": [{"name": "Key", "size": [0.1095, 0.0536, 0.0129]}, {"name": "Strongbox", "size": [0.4895, 0.3077, 0.2384]}]
-      },
-      {
-        "file": "Strongbox - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Key", "size": [0.1085, 0.0521, 0.0128]}, {"name": "Strongbox", "size": [0.4891, 0.3075, 0.2378]}]
-      },
-      {
-        "file": "Strongbox pine - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Key", "size": [0.1094, 0.0533, 0.0127]}, {"name": "Strongbox", "size": [0.4894, 0.3076, 0.2382]}]
-      },
-      {
-        "file": "Strongbox rosewood - Hero.blend",
-        "level": "Hero",
-        "items": [{"name": "Key", "size": [0.1095, 0.0536, 0.0129]}, {"name": "Strongbox", "size": [0.4895, 0.3077, 0.2384]}]
-      },
-      {
-        "file": "Strongbox pine - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Key", "size": [0.1085, 0.0521, 0.0128]}, {"name": "Strongbox", "size": [0.4891, 0.3075, 0.2378]}]
-      },
-      {
-        "file": "Strongbox rosewood - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Key", "size": [0.1094, 0.0533, 0.0127]}, {"name": "Strongbox", "size": [0.4894, 0.3076, 0.2382]}]
-      },
-      {
-        "file": "Strongbox rosewood - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Key", "size": [0.1085, 0.0521, 0.0128]}, {"name": "Strongbox", "size": [0.4891, 0.3075, 0.2378]}]
       }
     ]
   }

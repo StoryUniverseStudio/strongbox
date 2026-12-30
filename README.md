@@ -33,26 +33,7 @@ An adjustable iron-bound strongbox with a working lid, hinges, handles, hasp and
    python3 asset-format/asset_tool.py fetch strongbox
    ```
 
-   The ready-made boxes only need the materials for their look:
-
-   | Look | Materials |
-   |---|---|
-   | Oak | [wood-oak](https://github.com/StoryUniverseStudio/wood-oak) and [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) |
-   | Pine | [wood-pine](https://github.com/StoryUniverseStudio/wood-pine) and [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) |
-   | Rosewood | [wood-rosewood](https://github.com/StoryUniverseStudio/wood-rosewood) and [brass](https://github.com/StoryUniverseStudio/brass) |
-
-2. Open one of the files below.
-
-| File | Use it for |
-|---|---|
-| `Strongbox.blend` | Changing the size or the materials, or animating every part |
-| `Strongbox - Hero.blend` | A fixed 46 cm box for close-ups |
-| `Strongbox - Standard.blend` | The same box for normal shots |
-| `Strongbox - Background.blend` | The same box for backgrounds |
-| `Strongbox pine - ....blend` | The pine box, at the same three levels |
-| `Strongbox rosewood - ....blend` | The rosewood box, at the same three levels |
-
-**Keep the pine and rosewood files beside the oak ones.** They hold no shapes of their own. They use the ones in the oak files, with other materials. Blender may warn that the oak materials are missing. You can ignore that, because these boxes don't use them.
+2. Open `Strongbox.blend`. It has no scripts inside.
 
 To use it in your own scene, link or append the **Strongbox** collection. The **Key** is a separate collection.
 
@@ -78,24 +59,30 @@ In `Strongbox.blend`, select the **Strongbox** empty, the small cube outline in 
 
 ## Changing the wood or metal
 
-Every piece shares one node group called **Strongbox finish**. Select any piece, open that group in the Geometry Nodes editor, and choose a different material in **Wood**, **End grain** or **Metal**. The whole box changes. For brass, turn **Staining** down to about 0.3 as well.
+Link or append the new material into `Strongbox.blend`. Switch the Outliner to **Blender File**, right-click the material to replace, and choose **ID Data > Remap Users**. Pick the new one, and the whole box changes. The adjustable box uses **Oak**, **Oak end grain** and **Forged iron**. For brass, turn **Staining** down to about 0.3 as well.
 
-The materials used for the other looks are in [wood-pine](https://github.com/StoryUniverseStudio/wood-pine), [wood-rosewood](https://github.com/StoryUniverseStudio/wood-rosewood) and [brass](https://github.com/StoryUniverseStudio/brass).
+The pine and rosewood boxes are ready-made versions, below. Their materials are in [wood-pine](https://github.com/StoryUniverseStudio/wood-pine), [wood-rosewood](https://github.com/StoryUniverseStudio/wood-rosewood) and [brass](https://github.com/StoryUniverseStudio/brass).
 
 Your material should use the UV map `UVMap`, where one unit is 1 metre and grain runs along U.
 
-## Ready-made files
+## Ready-made versions
 
-- **To open the lid,** rotate the **Lid pivot** empty on X. -105° is fully open. The moving half of each hinge follows.
-- **To lift the hasp,** rotate the **Hasp pivot** empty on X. Try -90°. Lift it before opening the lid.
-- **To move the box,** move the **Strongbox** empty.
-- The size, handles, keyhole cover and bolt are fixed.
+These are plain meshes that can't be adjusted, for finished scenes. They aren't stored here. Build one with `--make`, such as `--make "Strongbox:Standard"`, or leave out `--make` to build everything.
 
 | Level | Faces | Textures |
 |---|---|---|
 | Hero | About 2.68 million | 8K |
 | Standard | About 106,000 | 4K |
 | Background | About 7,200 | 1K |
+
+Besides **Strongbox**, there are **Strongbox pine** and **Strongbox rosewood**: `--make "Strongbox pine:Standard"`.
+
+- **To open the lid,** rotate the **Lid pivot** empty on X. -105° is fully open. The moving half of each hinge follows.
+- **To lift the hasp,** rotate the **Hasp pivot** empty on X. Try -90°. Lift it before opening the lid.
+- **To move the box,** move the **Strongbox** empty.
+- The size, handles, keyhole cover and bolt are fixed.
+
+How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/v1.5.1/RECIPES.md).
 
 ![Hero, Standard and Background](images/detail-levels.jpg)
 
@@ -107,7 +94,7 @@ Your material should use the UV map `UVMap`, where one unit is 1 metre and grain
 
 ## The parts
 
-This repository holds only the instructions for fitting the parts together. Each part has its own repository, where it can be used or improved.
+This repository holds only the recipe for fitting the parts together. Each part has its own repository, where it can be used or improved.
 
 | Repository | Version | Used here |
 |---|---|---|
@@ -126,13 +113,15 @@ This repository holds only the instructions for fitting the parts together. Each
 | [forged-iron](https://github.com/StoryUniverseStudio/forged-iron) | 1.1.3 | The ironwork |
 | [brass](https://github.com/StoryUniverseStudio/brass) | 1.0.2 | The brass on the rosewood box |
 | [weathering](https://github.com/StoryUniverseStudio/weathering) | 1.1.1 | The dirt around the ironwork |
+| [stain-strength](https://github.com/StoryUniverseStudio/stain-strength) | 1.0.0 | Fades the stains for brass |
 
-## Rebuilding the files
+## Rebuilding it
 
-The scripts are in `source`. Clone all the repositories above into folders beside this one, then run this from here:
+You only need this if you change the design. It's described in one file, `Strongbox.json`, which lists the settings, the parts and where each piece goes. There are no scripts here. The shared compiler in [asset-format](https://github.com/StoryUniverseStudio/asset-format) builds the Blender files from it:
 
 ```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
+python3 asset-format/asset_tool.py fetch strongbox --build
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "strongbox/Strongbox.json" --make adjustable
 ```
 
 ## Textures
@@ -158,12 +147,13 @@ Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and needed reposi
 
 This model was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
 
-- **What the AI did:** wrote the Blender Python scripts that build the parts and fit them together, set up the materials, chose the textures, rendered the pictures and wrote this readme.
+- **What the AI did:** wrote the recipe, the parts and the program that builds it, set up the materials, chose the textures, rendered the pictures and wrote this readme.
 - **What a person did:** directed the work, set the quality target and reviewed the results.
 - **What isn't from this process:** the texture images, which are ambientCG's work, as credited above.
 
 ## Versions
 
+- **3.0.0:** now built from a recipe, `Strongbox.json`, instead of its own scripts. Ready-made files are no longer stored here, because the recipe can build them. The old files and scripts are in version 2.2.0. The **Strongbox finish** node group is gone, so materials are changed another way. It looks the same
 - **2.2.0:** `Strongbox.blend` links to its parts instead of holding copies, so it needs their folders beside it too. Settings can now be changed where it is linked into another file. New **Shown** setting, which hides everything. It looks the same as before
 - **2.1.1:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **2.1.0:** adds pine and rosewood boxes, and the Staining setting

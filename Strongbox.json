@@ -1,0 +1,1349 @@
+{
+  "recipe": 1,
+  "name": "Strongbox",
+  "size": 0.03,
+  "controls": [
+    {"name": "Length", "as": "L", "default": 0.46, "min": 0.4, "max": 1.6, "unit": "m", "about": "Left to right"},
+    {"name": "Depth", "as": "D", "default": 0.28, "min": 0.27, "max": 0.9, "unit": "m", "about": "Front to back"},
+    {"name": "Height", "as": "H", "default": 0.2275, "min": 0.22, "max": 0.9, "unit": "m", "about": "From the ground to the top of the lid"},
+    {"name": "Lid angle", "as": "A", "default": 0.0, "min": 0, "max": 1.919862, "unit": "rad", "about": "0 is closed"},
+    {"name": "Hasp angle", "as": "P", "default": 0.0, "min": 0, "max": 4.45059, "unit": "rad", "about": "0 is closed. Lift it before opening the lid"},
+    {"name": "Locked", "as": "K", "default": 1.0, "min": 0, "max": 1, "about": "1 holds the hasp, 0 lets it go"},
+    {"name": "Handle swing", "as": "S", "default": 0.0, "min": 0, "max": 3.141593, "unit": "rad", "about": "0 hangs down"},
+    {"name": "Cover swing", "as": "C", "default": 0.0, "min": -3.141593, "max": 3.141593, "unit": "rad", "about": "0 hangs over the keyhole. 90 degrees clears it"},
+    {"name": "Staining", "as": "W", "default": 1.0, "min": 0, "max": 1, "about": "How much the metal has stained the wood. Iron stains it a lot, and brass much less"},
+    {"name": "Detail", "as": "V", "default": 2, "min": 1, "max": 3, "about": "1 Hero, 2 Standard, 3 Background"}
+  ],
+  "parts": {
+    "Wooden board": "wooden-board/Wooden board",
+    "Contact grime": "weathering/Weathering",
+    "Stain strength": "stain-strength/Stain strength",
+    "Metal strap": "metal-strap/Metal strap",
+    "Nail rust": "weathering/Weathering",
+    "Metal lock": "metal-lock/Metal lock",
+    "Metal fastener": "metal-fastener/Metal fastener",
+    "Metal hinge": "metal-hinge/Metal hinge",
+    "Keyhole cutter": "metal-lock/Metal lock",
+    "Pocket cutter": "metal-lock/Metal lock",
+    "Metal sheet": "metal-sheet/Metal sheet",
+    "Metal handle": "metal-handle/Metal handle",
+    "Metal hasp": "metal-hasp/Metal hasp",
+    "Metal key": "metal-key/Metal key"
+  },
+  "materials": {
+    "Oak": "wood-oak/Oak wood",
+    "Oak end grain": "wood-oak/Oak wood",
+    "Forged iron": "forged-iron/Forged iron",
+    "Pine": "wood-pine/Pine wood",
+    "Pine end grain": "wood-pine/Pine wood",
+    "Rosewood": "wood-rosewood/Rosewood",
+    "Rosewood end grain": "wood-rosewood/Rosewood",
+    "Aged brass": "brass/Aged brass"
+  },
+  "collections": [
+    {"name": "Body timber"},
+    {"name": "Body ironwork"},
+    {"name": "Body nails"},
+    {"name": "Fittings"},
+    {"name": "Lid timber"},
+    {"name": "Lid ironwork"},
+    {"name": "Lid nails"},
+    {"name": "Key", "loose": true}
+  ],
+  "places": [
+    {"name": "Lid pivot", "at": [0, "=D/2+0.005175", "=H-0.023"], "turn": ["=-A", 0, 0]},
+    {"name": "Hasp pivot", "on": "Lid pivot", "at": [0, "=-(D/2+0.006)-0.005675-(D/2+0.005175)", "=H+0.005675-(H-0.023)"]}
+  ],
+  "pieces": [
+    {
+      "name": "Board, front 1",
+      "collection": "Body timber",
+      "at": [0, "=-(D/2-0.0112)", "=0.004+(H-0.0235-0.004)*0.54/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {"Detail": "=V+1", "Length": "=L", "Width": "=(H-0.0235-0.004)*0.54-0.0005", "Thickness": 0.0224, "Cracks": 0.4, "Warp": "=0.01/L"},
+      "materials": {"Wood": "Oak", "End grain": "Oak end grain"},
+      "then": [
+        {"cut": "Keyhole cutter"},
+        {"cut": "Pocket cutter"},
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {"Ironwork": {"collection": "Body ironwork"}, "Up from": {"assembly": "itself"}},
+          "show": "=V<3"
+        },
+        {"part": "Stain strength", "settings": {"Staining": "=W"}, "show": "=V<3"}
+      ]
+    },
+    {
+      "name": "Board, front 2",
+      "collection": "Body timber",
+      "at": [0, "=-(D/2-0.0112)", "=H-0.0235-(H-0.0235-0.004)*0.46/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {"Detail": "=V+1", "Length": "=L", "Width": "=(H-0.0235-0.004)*0.46-0.0005", "Thickness": 0.0224, "Seed": 2, "Cracks": 0.4, "Warp": "=0.01/L"},
+      "materials": {"Wood": "Oak", "End grain": "Oak end grain"},
+      "then": [
+        {"cut": "Keyhole cutter"},
+        {"cut": "Pocket cutter"},
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {"Ironwork": {"collection": "Body ironwork"}, "Up from": {"assembly": "itself"}, "Seed": 7.3},
+          "show": "=V<3"
+        },
+        {"part": "Stain strength", "settings": {"Staining": "=W"}, "show": "=V<3"}
+      ]
+    },
+    {
+      "name": "Board, back 1",
+      "collection": "Body timber",
+      "at": [0, "=D/2-0.0112", "=0.004+(H-0.0235-0.004)*0.46/2"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {"Detail": "=V+1", "Length": "=L", "Width": "=(H-0.0235-0.004)*0.46-0.0005", "Thickness": 0.0224, "Seed": 3, "Cracks": 0.4, "Warp": "=0.01/L"},
+      "materials": {"Wood": "Oak", "End grain": "Oak end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {"Ironwork": {"collection": "Body ironwork"}, "Up from": {"assembly": "itself"}, "Seed": 14.6},
+          "show": "=V<3"
+        },
+        {"part": "Stain strength", "settings": {"Staining": "=W"}, "show": "=V<3"}
+      ]
+    },
+    {
+      "name": "Board, back 2",
+      "collection": "Body timber",
+      "at": [0, "=D/2-0.0112", "=H-0.0235-(H-0.0235-0.004)*0.54/2"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {"Detail": "=V+1", "Length": "=L", "Width": "=(H-0.0235-0.004)*0.54-0.0005", "Thickness": 0.0224, "Seed": 4, "Cracks": 0.4, "Warp": "=0.01/L"},
+      "materials": {"Wood": "Oak", "End grain": "Oak end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {"Ironwork": {"collection": "Body ironwork"}, "Up from": {"assembly": "itself"}, "Seed": 21.9},
+          "show": "=V<3"
+        },
+        {"part": "Stain strength", "settings": {"Staining": "=W"}, "show": "=V<3"}
+      ]
+    },
+    {
+      "name": "Board, left end 1",
+      "collection": "Body timber",
+      "at": ["=-(L/2-0.0112)", 0, "=0.004+(H-0.0235-0.004)*0.46/2"],
+      "x": [0, -1, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {"Detail": "=V+1", "Length": "=D-0.0452", "Width": "=(H-0.0235-0.004)*0.46-0.0005", "Thickness": 0.0224, "Seed": 5, "Cracks": 0.4, "Warp": "=0.01/L"},
+      "materials": {"Wood": "Oak", "End grain": "Oak end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {"Ironwork": {"collection": "Body ironwork"}, "Up from": {"assembly": "itself"}, "Seed": 29.2},
+          "show": "=V<3"
+        },
+        {"part": "Stain strength", "settings": {"Staining": "=W"}, "show": "=V<3"}
+      ]
+    },
+    {
+      "name": "Board, left end 2",
+      "collection": "Body timber",
+      "at": ["=-(L/2-0.0112)", 0, "=H-0.0235-(H-0.0235-0.004)*0.54/2"],
+      "x": [0, -1, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {"Detail": "=V+1", "Length": "=D-0.0452", "Width": "=(H-0.0235-0.004)*0.54-0.0005", "Thickness": 0.0224, "Seed": 6, "Cracks": 0.4, "Warp": "=0.01/L"},
+      "materials": {"Wood": "Oak", "End grain": "Oak end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {"Ironwork": {"collection": "Body ironwork"}, "Up from": {"assembly": "itself"}, "Seed": 36.5},
+          "show": "=V<3"
+        },
+        {"part": "Stain strength", "settings": {"Staining": "=W"}, "show": "=V<3"}
+      ]
+    },
+    {
+      "name": "Board, right end 1",
+      "collection": "Body timber",
+      "at": ["=L/2-0.0112", 0, "=0.004+(H-0.0235-0.004)*0.46/2"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {"Detail": "=V+1", "Length": "=D-0.0452", "Width": "=(H-0.0235-0.004)*0.46-0.0005", "Thickness": 0.0224, "Seed": 7, "Cracks": 0.4, "Warp": "=0.01/L"},
+      "materials": {"Wood": "Oak", "End grain": "Oak end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {"Ironwork": {"collection": "Body ironwork"}, "Up from": {"assembly": "itself"}, "Seed": 43.8},
+          "show": "=V<3"
+        },
+        {"part": "Stain strength", "settings": {"Staining": "=W"}, "show": "=V<3"}
+      ]
+    },
+    {
+      "name": "Board, right end 2",
+      "collection": "Body timber",
+      "at": ["=L/2-0.0112", 0, "=H-0.0235-(H-0.0235-0.004)*0.54/2"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {"Detail": "=V+1", "Length": "=D-0.0452", "Width": "=(H-0.0235-0.004)*0.54-0.0005", "Thickness": 0.0224, "Seed": 8, "Cracks": 0.4, "Warp": "=0.01/L"},
+      "materials": {"Wood": "Oak", "End grain": "Oak end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {"Ironwork": {"collection": "Body ironwork"}, "Up from": {"assembly": "itself"}, "Seed": 51.1},
+          "show": "=V<3"
+        },
+        {"part": "Stain strength", "settings": {"Staining": "=W"}, "show": "=V<3"}
+      ]
+    },
+    {
+      "name": "Board, base 1",
+      "collection": "Body timber",
+      "at": [0, "=-(D/4-0.0112)", 0.0134],
+      "part": "Wooden board",
+      "settings": {"Detail": "=V+1", "Length": "=L-0.0454", "Width": "=D/2-0.0229", "Thickness": 0.0184, "Seed": 9, "Cracks": 0.4, "Warp": "=0.01/L"},
+      "materials": {"Wood": "Oak", "End grain": "Oak end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {"Ironwork": {"collection": "Body ironwork"}, "Up from": {"assembly": "itself"}, "Seed": 58.4},
+          "show": "=V<3"
+        },
+        {"part": "Stain strength", "settings": {"Staining": "=W"}, "show": "=V<3"}
+      ]
+    },
+    {
+      "name": "Board, base 2",
+      "collection": "Body timber",
+      "at": [0, "=D/4-0.0112", 0.0134],
+      "part": "Wooden board",
+      "settings": {"Detail": "=V+1", "Length": "=L-0.0454", "Width": "=D/2-0.0229", "Thickness": 0.0184, "Seed": 10, "Cracks": 0.4, "Warp": "=0.01/L"},
+      "materials": {"Wood": "Oak", "End grain": "Oak end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {"Ironwork": {"collection": "Body ironwork"}, "Up from": {"assembly": "itself"}, "Seed": 65.7},
+          "show": "=V<3"
+        },
+        {"part": "Stain strength", "settings": {"Staining": "=W"}, "show": "=V<3"}
+      ]
+    },
+    {
+      "name": "Strap, body left",
+      "collection": "Body ironwork",
+      "at": ["=-(L/2-0.095)", 0, 0.004],
+      "x": [0, 1, 0],
+      "y": [1, 0, 0],
+      "part": "Metal strap",
+      "settings": {"Detail": "=V+1", "Length": "=D", "Arm 1": "=H-0.0235-0.004-0.008", "Arm 2": "=(H-0.0235-0.004)*0.5", "Tip length": 0.024, "Seed": 15},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Body nails"}}, "show": "=V<3"}]
+    },
+    {
+      "name": "Strap, body right",
+      "collection": "Body ironwork",
+      "at": ["=L/2-0.095", 0, 0.004],
+      "x": [0, 1, 0],
+      "y": [1, 0, 0],
+      "part": "Metal strap",
+      "settings": {"Detail": "=V+1", "Length": "=D", "Arm 1": "=H-0.0235-0.004-0.008", "Arm 2": "=(H-0.0235-0.004)*0.5", "Tip length": 0.024, "Seed": 32},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Body nails"}}, "show": "=V<3"}]
+    },
+    {
+      "name": "Corner iron, lower front left",
+      "collection": "Body ironwork",
+      "at": ["=-(L/2-0.0345)", "=-D/2", 0.024],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal strap",
+      "settings": {"Detail": "=V+1", "Length": 0.069, "Width": 0.0245, "Thickness": 0.0025, "Arm 1": 0.069, "Tip length": 0.02, "Seed": 49},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Body nails"}}, "show": "=V<3"}]
+    },
+    {
+      "name": "Corner iron, lower front right",
+      "collection": "Body ironwork",
+      "at": ["=L/2-0.0345", "=-D/2", 0.024],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal strap",
+      "settings": {"Detail": "=V+1", "Length": 0.069, "Width": 0.0245, "Thickness": 0.0025, "Arm 2": 0.069, "Tip length": 0.02, "Seed": 54},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Body nails"}}, "show": "=V<3"}]
+    },
+    {
+      "name": "Corner iron, lower back left",
+      "collection": "Body ironwork",
+      "at": ["=-(L/2-0.0345)", "=D/2", 0.024],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal strap",
+      "settings": {"Detail": "=V+1", "Length": 0.069, "Width": 0.0245, "Thickness": 0.0025, "Arm 2": 0.069, "Tip length": 0.02, "Seed": 59},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Body nails"}}, "show": "=V<3"}]
+    },
+    {
+      "name": "Corner iron, lower back right",
+      "collection": "Body ironwork",
+      "at": ["=L/2-0.0345", "=D/2", 0.024],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal strap",
+      "settings": {"Detail": "=V+1", "Length": 0.069, "Width": 0.0245, "Thickness": 0.0025, "Arm 1": 0.069, "Tip length": 0.02, "Seed": 64},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Body nails"}}, "show": "=V<3"}]
+    },
+    {
+      "name": "Corner iron, upper front left",
+      "collection": "Body ironwork",
+      "at": ["=-(L/2-0.0345)", "=-D/2", "=H-0.0235-0.022"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal strap",
+      "settings": {"Detail": "=V+1", "Length": 0.069, "Width": 0.0245, "Thickness": 0.0025, "Arm 1": 0.069, "Tip length": 0.02, "Seed": 69},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Body nails"}}, "show": "=V<3"}]
+    },
+    {
+      "name": "Corner iron, upper front right",
+      "collection": "Body ironwork",
+      "at": ["=L/2-0.0345", "=-D/2", "=H-0.0235-0.022"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal strap",
+      "settings": {"Detail": "=V+1", "Length": 0.069, "Width": 0.0245, "Thickness": 0.0025, "Arm 2": 0.069, "Tip length": 0.02, "Seed": 74},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Body nails"}}, "show": "=V<3"}]
+    },
+    {
+      "name": "Corner iron, upper back left",
+      "collection": "Body ironwork",
+      "at": ["=-(L/2-0.0345)", "=D/2", "=H-0.0235-0.022"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal strap",
+      "settings": {"Detail": "=V+1", "Length": 0.069, "Width": 0.0245, "Thickness": 0.0025, "Arm 2": 0.069, "Tip length": 0.02, "Seed": 79},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Body nails"}}, "show": "=V<3"}]
+    },
+    {
+      "name": "Corner iron, upper back right",
+      "collection": "Body ironwork",
+      "at": ["=L/2-0.0345", "=D/2", "=H-0.0235-0.022"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal strap",
+      "settings": {"Detail": "=V+1", "Length": 0.069, "Width": 0.0245, "Thickness": 0.0025, "Arm 1": 0.069, "Tip length": 0.02, "Seed": 84},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Body nails"}}, "show": "=V<3"}]
+    },
+    {
+      "name": "Lock",
+      "collection": "Body ironwork",
+      "at": [0, "=-D/2", "=H-0.0985"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal lock",
+      "settings": {"Cover swing": "=C", "Detail": "=V+1", "Width": 0.094, "Keyhole position": -0.015, "Seed": 94, "Hasp slot": true, "Hasp bolt": true, "Locked": "=K"},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Body nails"}}, "show": "=V<3"}]
+    },
+    {
+      "name": "Nail 01",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.095)", "=-(D/2+0.003)", "=0.02+(H-0.0235-0.004-0.036)*0.09"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 02",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.095)", "=-(D/2+0.003)", "=0.02+(H-0.0235-0.004-0.036)*0.355"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 03",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.095)", "=-(D/2+0.003)", "=0.02+(H-0.0235-0.004-0.036)*0.62"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 04",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.095)", "=-(D/2+0.003)", "=0.02+(H-0.0235-0.004-0.036)*0.885"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 05",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.095)", "=D/2+0.003", "=0.004+(H-0.0235-0.004)*0.2"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 06",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.095)", "=D/2+0.003", "=0.004+(H-0.0235-0.004)*0.41"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 07",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.095)", "=D/2+0.0025", "=H-0.0235-0.022"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 08",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.095)", "=D/2+0.0025", "=H-0.0235-(H-0.0235-0.004)*0.42+0.031"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 15",
+      "collection": "Body nails",
+      "at": ["=L/2-0.095", "=-(D/2+0.003)", "=0.02+(H-0.0235-0.004-0.036)*0.09"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 16",
+      "collection": "Body nails",
+      "at": ["=L/2-0.095", "=-(D/2+0.003)", "=0.02+(H-0.0235-0.004-0.036)*0.355"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 17",
+      "collection": "Body nails",
+      "at": ["=L/2-0.095", "=-(D/2+0.003)", "=0.02+(H-0.0235-0.004-0.036)*0.62"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 18",
+      "collection": "Body nails",
+      "at": ["=L/2-0.095", "=-(D/2+0.003)", "=0.02+(H-0.0235-0.004-0.036)*0.885"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 19",
+      "collection": "Body nails",
+      "at": ["=L/2-0.095", "=D/2+0.003", "=0.004+(H-0.0235-0.004)*0.2"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 20",
+      "collection": "Body nails",
+      "at": ["=L/2-0.095", "=D/2+0.003", "=0.004+(H-0.0235-0.004)*0.41"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 21",
+      "collection": "Body nails",
+      "at": ["=L/2-0.095", "=D/2+0.0025", "=H-0.0235-0.022"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 22",
+      "collection": "Body nails",
+      "at": ["=L/2-0.095", "=D/2+0.0025", "=H-0.0235-(H-0.0235-0.004)*0.42+0.031"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 29",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.0165)", "=-(D/2+0.0025)", 0.024],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 30",
+      "collection": "Body nails",
+      "at": ["=-(L/2+0.0025)", "=-(D/2-0.0165)", 0.024],
+      "x": [0, -1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 31",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.05)", "=-(D/2+0.0025)", 0.024],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 32",
+      "collection": "Body nails",
+      "at": ["=-(L/2+0.0025)", "=-(D/2-0.05)", 0.024],
+      "x": [0, -1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 33",
+      "collection": "Body nails",
+      "at": ["=L/2-0.0165", "=-(D/2+0.0025)", 0.024],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 34",
+      "collection": "Body nails",
+      "at": ["=L/2+0.0025", "=-(D/2-0.0165)", 0.024],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 35",
+      "collection": "Body nails",
+      "at": ["=L/2-0.05", "=-(D/2+0.0025)", 0.024],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 36",
+      "collection": "Body nails",
+      "at": ["=L/2+0.0025", "=-(D/2-0.05)", 0.024],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 37",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.0165)", "=D/2+0.0025", 0.024],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 38",
+      "collection": "Body nails",
+      "at": ["=-(L/2+0.0025)", "=D/2-0.0165", 0.024],
+      "x": [0, -1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 39",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.05)", "=D/2+0.0025", 0.024],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 40",
+      "collection": "Body nails",
+      "at": ["=-(L/2+0.0025)", "=D/2-0.05", 0.024],
+      "x": [0, -1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 41",
+      "collection": "Body nails",
+      "at": ["=L/2-0.0165", "=D/2+0.0025", 0.024],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 42",
+      "collection": "Body nails",
+      "at": ["=L/2+0.0025", "=D/2-0.0165", 0.024],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 43",
+      "collection": "Body nails",
+      "at": ["=L/2-0.05", "=D/2+0.0025", 0.024],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 44",
+      "collection": "Body nails",
+      "at": ["=L/2+0.0025", "=D/2-0.05", 0.024],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 45",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.0165)", "=-(D/2+0.0025)", "=H-0.0235-0.022"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 46",
+      "collection": "Body nails",
+      "at": ["=-(L/2+0.0025)", "=-(D/2-0.0165)", "=H-0.0235-0.022"],
+      "x": [0, -1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 47",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.05)", "=-(D/2+0.0025)", "=H-0.0235-0.022"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 48",
+      "collection": "Body nails",
+      "at": ["=-(L/2+0.0025)", "=-(D/2-0.05)", "=H-0.0235-0.022"],
+      "x": [0, -1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 49",
+      "collection": "Body nails",
+      "at": ["=L/2-0.0165", "=-(D/2+0.0025)", "=H-0.0235-0.022"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 50",
+      "collection": "Body nails",
+      "at": ["=L/2+0.0025", "=-(D/2-0.0165)", "=H-0.0235-0.022"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 51",
+      "collection": "Body nails",
+      "at": ["=L/2-0.05", "=-(D/2+0.0025)", "=H-0.0235-0.022"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 52",
+      "collection": "Body nails",
+      "at": ["=L/2+0.0025", "=-(D/2-0.05)", "=H-0.0235-0.022"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 53",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.0165)", "=D/2+0.0025", "=H-0.0235-0.022"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 54",
+      "collection": "Body nails",
+      "at": ["=-(L/2+0.0025)", "=D/2-0.0165", "=H-0.0235-0.022"],
+      "x": [0, -1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 55",
+      "collection": "Body nails",
+      "at": ["=-(L/2-0.05)", "=D/2+0.0025", "=H-0.0235-0.022"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 56",
+      "collection": "Body nails",
+      "at": ["=-(L/2+0.0025)", "=D/2-0.05", "=H-0.0235-0.022"],
+      "x": [0, -1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 57",
+      "collection": "Body nails",
+      "at": ["=L/2-0.0165", "=D/2+0.0025", "=H-0.0235-0.022"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 58",
+      "collection": "Body nails",
+      "at": ["=L/2+0.0025", "=D/2-0.0165", "=H-0.0235-0.022"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 59",
+      "collection": "Body nails",
+      "at": ["=L/2-0.05", "=D/2+0.0025", "=H-0.0235-0.022"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 60",
+      "collection": "Body nails",
+      "at": ["=L/2+0.0025", "=D/2-0.05", "=H-0.0235-0.022"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 65",
+      "collection": "Body nails",
+      "at": [-0.038, "=-(D/2+0.002)", "=H-0.0985+-0.024"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 66",
+      "collection": "Body nails",
+      "at": [-0.038, "=-(D/2+0.002)", "=H-0.0985+0.054"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 67",
+      "collection": "Body nails",
+      "at": [0.038, "=-(D/2+0.002)", "=H-0.0985+-0.024"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 68",
+      "collection": "Body nails",
+      "at": [0.038, "=-(D/2+0.002)", "=H-0.0985+0.054"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0125, "Height 1": 0.0042},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 69",
+      "collection": "Body nails",
+      "at": [-0.035, "=-(D/2-0.0246)", "=H-0.0985+-0.023"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.012, "Size 1": 0.0095, "Height 1": 0.0032, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 70",
+      "collection": "Body nails",
+      "at": [-0.035, "=-(D/2-0.0246)", "=H-0.0985+0.033"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.012, "Size 1": 0.0095, "Height 1": 0.0032, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 71",
+      "collection": "Body nails",
+      "at": [0.035, "=-(D/2-0.0246)", "=H-0.0985+-0.023"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.012, "Size 1": 0.0095, "Height 1": 0.0032, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 72",
+      "collection": "Body nails",
+      "at": [0.035, "=-(D/2-0.0246)", "=H-0.0985+0.033"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.012, "Size 1": 0.0095, "Height 1": 0.0032},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 73",
+      "collection": "Body nails",
+      "at": ["=-(L/2+0.0025)", "=-(min(0.09, D*0.32)/2+0.0223)", "=(H-0.0235)*0.5+0.0241"],
+      "x": [0, -1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0105, "Height 1": 0.0036, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 74",
+      "collection": "Body nails",
+      "at": ["=-(L/2+0.0025)", "=min(0.09, D*0.32)/2+0.0223", "=(H-0.0235)*0.5+0.0241"],
+      "x": [0, -1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0105, "Height 1": 0.0036, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 75",
+      "collection": "Body nails",
+      "at": ["=L/2+0.0025", "=-(min(0.09, D*0.32)/2+0.0223)", "=(H-0.0235)*0.5+0.0241"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0105, "Height 1": 0.0036, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 76",
+      "collection": "Body nails",
+      "at": ["=L/2+0.0025", "=min(0.09, D*0.32)/2+0.0223", "=(H-0.0235)*0.5+0.0241"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0105, "Height 1": 0.0036},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Hinge, left",
+      "collection": "Fittings",
+      "at": ["=-(L/2-0.095)", "=D/2+0.005175", "=H-0.023"],
+      "x": [0, 0, 1],
+      "y": [1, 0, 0],
+      "part": "Metal hinge",
+      "settings": {
+        "Angle": "=3.141593+A",
+        "Detail": "=V+1",
+        "Width": 0.028,
+        "Length 1": "=(H-0.0235-0.004)*0.42",
+        "Taper 1": 0,
+        "Holes 1": 0,
+        "Length 2": 0.021,
+        "End 2": "Square",
+        "Taper 2": 0,
+        "Holes 2": 0,
+        "Tip length": 0.024,
+        "Seed": 22
+      },
+      "materials": {"Metal": "Forged iron"},
+      "splits": {"setting": "Angle", "on": "Lid pivot", "name": "lid half"}
+    },
+    {
+      "name": "Hinge, right",
+      "collection": "Fittings",
+      "at": ["=L/2-0.095", "=D/2+0.005175", "=H-0.023"],
+      "x": [0, 0, 1],
+      "y": [1, 0, 0],
+      "part": "Metal hinge",
+      "settings": {
+        "Angle": "=3.141593+A",
+        "Detail": "=V+1",
+        "Width": 0.028,
+        "Length 1": "=(H-0.0235-0.004)*0.42",
+        "Taper 1": 0,
+        "Holes 1": 0,
+        "Length 2": 0.021,
+        "End 2": "Square",
+        "Taper 2": 0,
+        "Holes 2": 0,
+        "Tip length": 0.024,
+        "Seed": 39
+      },
+      "materials": {"Metal": "Forged iron"},
+      "splits": {"setting": "Angle", "on": "Lid pivot", "name": "lid half"}
+    },
+    {
+      "name": "Keyhole cutter",
+      "collection": "Fittings",
+      "at": [0, "=-D/2", "=H-0.0985"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Keyhole cutter",
+      "settings": {"Depth": 0.03},
+      "materials": {"Material": "Oak"},
+      "cutter": true
+    },
+    {
+      "name": "Pocket cutter",
+      "collection": "Fittings",
+      "at": [0, "=-D/2", "=H-0.0985+0.045"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Pocket cutter",
+      "materials": {"Material": "Oak"},
+      "cutter": true
+    },
+    {
+      "name": "Lock back plate, inside",
+      "collection": "Fittings",
+      "at": [0, "=-(D/2-0.0226)", "=H-0.0985+0.005"],
+      "x": [0, 0, 1],
+      "y": [1, 0, 0],
+      "part": "Metal sheet",
+      "settings": {"Detail": "=V+1", "Length": 0.08, "Width": 0.094, "Holes": 2, "Hole rows": 2, "Seed": 101, "Keyhole": true, "Keyhole position": -0.005},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Handle, left",
+      "collection": "Fittings",
+      "at": ["=-L/2", 0, "=(H-0.0235)*0.5"],
+      "x": [0, -1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal handle",
+      "settings": {"Swing": "=S", "Detail": "=V+1", "Length": "=min(0.09, D*0.32)", "Seed": 106},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Handle, right",
+      "collection": "Fittings",
+      "at": ["=L/2", 0, "=(H-0.0235)*0.5"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Metal handle",
+      "settings": {"Swing": "=S", "Detail": "=V+1", "Length": "=min(0.09, D*0.32)", "Seed": 109},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Board, lid 1",
+      "collection": "Lid timber",
+      "on": "Lid pivot",
+      "at": [0, "=-(D/2+0.006)+(D+0.006)*0.28-(D/2+0.005175)", "=H-0.0225+0.0112-(H-0.023)"],
+      "part": "Wooden board",
+      "settings": {"Detail": "=V+1", "Length": "=L+0.01", "Width": "=(D+0.006)*0.56-0.0005", "Thickness": 0.0224, "Seed": 11, "Cracks": 0.5, "Warp": "=0.01/L"},
+      "materials": {"Wood": "Oak", "End grain": "Oak end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {"Ironwork": {"collection": "Lid ironwork"}, "Up from": {"assembly": "itself"}, "Seed": 73},
+          "show": "=V<3"
+        },
+        {"part": "Stain strength", "settings": {"Staining": "=W"}, "show": "=V<3"}
+      ]
+    },
+    {
+      "name": "Board, lid 2",
+      "collection": "Lid timber",
+      "on": "Lid pivot",
+      "at": [0, "=D/2-(D+0.006)*0.22-(D/2+0.005175)", "=H-0.0225+0.0112-(H-0.023)"],
+      "part": "Wooden board",
+      "settings": {"Detail": "=V+1", "Length": "=L+0.01", "Width": "=(D+0.006)*0.44-0.0005", "Thickness": 0.0224, "Seed": 12, "Cracks": 0.5, "Warp": "=0.01/L"},
+      "materials": {"Wood": "Oak", "End grain": "Oak end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {"Ironwork": {"collection": "Lid ironwork"}, "Up from": {"assembly": "itself"}, "Seed": 80.3},
+          "show": "=V<3"
+        },
+        {"part": "Stain strength", "settings": {"Staining": "=W"}, "show": "=V<3"}
+      ]
+    },
+    {
+      "name": "Batten, lid left",
+      "collection": "Lid timber",
+      "on": "Lid pivot",
+      "at": ["=-(L/2-0.065)", "=0-(D/2+0.005175)", "=H-0.0225-0.0072-(H-0.023)"],
+      "x": [0, 1, 0],
+      "y": [-1, 0, 0],
+      "part": "Wooden board",
+      "settings": {"Detail": "=V+1", "Length": "=D-0.0748", "Width": "=0.034", "Thickness": 0.014, "Seed": 13, "Cracks": 0.4, "Warp": "=0.01/L"},
+      "materials": {"Wood": "Oak", "End grain": "Oak end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {"Ironwork": {"collection": "Lid ironwork"}, "Up from": {"assembly": "itself"}, "Seed": 87.6},
+          "show": "=V<3"
+        },
+        {"part": "Stain strength", "settings": {"Staining": "=W"}, "show": "=V<3"}
+      ]
+    },
+    {
+      "name": "Batten, lid right",
+      "collection": "Lid timber",
+      "on": "Lid pivot",
+      "at": ["=L/2-0.065", "=0-(D/2+0.005175)", "=H-0.0225-0.0072-(H-0.023)"],
+      "x": [0, 1, 0],
+      "y": [-1, 0, 0],
+      "part": "Wooden board",
+      "settings": {"Detail": "=V+1", "Length": "=D-0.0748", "Width": "=0.034", "Thickness": 0.014, "Seed": 14, "Cracks": 0.4, "Warp": "=0.01/L"},
+      "materials": {"Wood": "Oak", "End grain": "Oak end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {"Ironwork": {"collection": "Lid ironwork"}, "Up from": {"assembly": "itself"}, "Seed": 94.9},
+          "show": "=V<3"
+        },
+        {"part": "Stain strength", "settings": {"Staining": "=W"}, "show": "=V<3"}
+      ]
+    },
+    {
+      "name": "Strap, lid left",
+      "collection": "Lid ironwork",
+      "on": "Lid pivot",
+      "at": ["=-(L/2-0.095)", "=-0.00135-(D/2+0.005175)", "=H-(H-0.023)"],
+      "x": [0, 1, 0],
+      "y": [-1, 0, 0],
+      "part": "Metal strap",
+      "settings": {"Detail": "=V+1", "Length": "=D+0.0093", "Arm 1": 0.0205, "Arm 2": 0.0155, "End 1": "Square", "End 2": "Square", "Tip length": 0.024, "Seed": 25},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Lid nails"}}, "show": "=V<3"}]
+    },
+    {
+      "name": "Strap, lid right",
+      "collection": "Lid ironwork",
+      "on": "Lid pivot",
+      "at": ["=L/2-0.095", "=-0.00135-(D/2+0.005175)", "=H-(H-0.023)"],
+      "x": [0, 1, 0],
+      "y": [-1, 0, 0],
+      "part": "Metal strap",
+      "settings": {"Detail": "=V+1", "Length": "=D+0.0093", "Arm 1": 0.0205, "Arm 2": 0.0155, "End 1": "Square", "End 2": "Square", "Tip length": 0.024, "Seed": 42},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Lid nails"}}, "show": "=V<3"}]
+    },
+    {
+      "name": "Hasp",
+      "collection": "Lid ironwork",
+      "on": "Lid pivot",
+      "at": [0, "=-(D/2+0.006)-0.005675-(D/2+0.005175)", "=H+0.005675-(H-0.023)"],
+      "x": [0, -1, 0],
+      "y": [1, 0, 0],
+      "part": "Metal hasp",
+      "settings": {"Open": "=P", "Detail": "=V+1", "Fixed length": "=(D+0.006)*0.7+0.005675", "Holes": 0, "Tip length": 0.024, "Loop position": 0.059175, "Seed": 89},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Lid nails"}}, "show": "=V<3"}],
+      "splits": {"setting": "Open", "on": "Hasp pivot", "name": "swinging half"}
+    },
+    {
+      "name": "Nail 09",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": ["=-(L/2-0.095)", "=D*-0.42-(D/2+0.005175)", "=H+0.003-(H-0.023)"],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 10",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": ["=-(L/2-0.095)", "=D*-0.21-(D/2+0.005175)", "=H+0.003-(H-0.023)"],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 11",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": ["=-(L/2-0.095)", "=D*0-(D/2+0.005175)", "=H+0.003-(H-0.023)"],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 12",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": ["=-(L/2-0.095)", "=D*0.21-(D/2+0.005175)", "=H+0.003-(H-0.023)"],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 13",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": ["=-(L/2-0.095)", "=D*0.42-(D/2+0.005175)", "=H+0.003-(H-0.023)"],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 14",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": ["=-(L/2-0.095)", "=D/2+0.0063-(D/2+0.005175)", "=H-0.0085-(H-0.023)"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0095, "Height 1": 0.0032, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 23",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": ["=L/2-0.095", "=D*-0.42-(D/2+0.005175)", "=H+0.003-(H-0.023)"],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 24",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": ["=L/2-0.095", "=D*-0.21-(D/2+0.005175)", "=H+0.003-(H-0.023)"],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 25",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": ["=L/2-0.095", "=D*0-(D/2+0.005175)", "=H+0.003-(H-0.023)"],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 26",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": ["=L/2-0.095", "=D*0.21-(D/2+0.005175)", "=H+0.003-(H-0.023)"],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 27",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": ["=L/2-0.095", "=D*0.42-(D/2+0.005175)", "=H+0.003-(H-0.023)"],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 28",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": ["=L/2-0.095", "=D/2+0.0063-(D/2+0.005175)", "=H-0.0085-(H-0.023)"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0095, "Height 1": 0.0032},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 61",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": [0, "=-(D/2+0.006)+(D+0.006)*0.7*0.12-(D/2+0.005175)", "=H+0.003-(H-0.023)"],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 62",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": [0, "=-(D/2+0.006)+(D+0.006)*0.7*0.36-(D/2+0.005175)", "=H+0.003-(H-0.023)"],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 63",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": [0, "=-(D/2+0.006)+(D+0.006)*0.7*0.6-(D/2+0.005175)", "=H+0.003-(H-0.023)"],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Nail 64",
+      "collection": "Lid nails",
+      "on": "Lid pivot",
+      "at": [0, "=-(D/2+0.006)+(D+0.006)*0.7*0.8-(D/2+0.005175)", "=H+0.003-(H-0.023)"],
+      "part": "Metal fastener",
+      "settings": {"Detail": "=V+1", "Length": 0.018, "Size 1": 0.0142, "Height 1": 0.0046},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Key",
+      "collection": "Key",
+      "at": [0.13, -0.24, 0.0048],
+      "turn": [0, 0, 0.35],
+      "part": "Metal key",
+      "settings": {"Detail": "=V+1", "Seed": 112},
+      "materials": {"Metal": "Forged iron"}
+    }
+  ],
+  "prefix": "",
+  "ready_made": [
+    {"name": "Strongbox"},
+    {"name": "Strongbox pine", "swap_materials": {"Oak": "Pine", "Oak end grain": "Pine end grain"}},
+    {
+      "name": "Strongbox rosewood",
+      "settings": {"Staining": 0.3},
+      "swap_materials": {"Oak": "Rosewood", "Oak end grain": "Rosewood end grain", "Forged iron": "Aged brass"}
+    }
+  ]
+}
