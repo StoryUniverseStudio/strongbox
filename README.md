@@ -154,6 +154,7 @@ This model was made with AI assistance, using **Claude Opus 5.6** by [Anthropic]
 
 ## Versions
 
+- **3.2.1:** the hidden shapes that cut its holes no longer show when you link it into a scene. It looks and works the same as before
 - **3.2.0:** the handles and keyhole cover can now move in ready-made versions, with their own pivots. In the adjustable file, it looks and works the same as before
 - **3.1.0:** the recipe says where each part comes from. The tooltip of a setting with a fixed set of choices now lists them. Ready-made versions built from it record how far each moving part can go. It looks and works the same as before
 - **3.0.0:** now built from a recipe, `Strongbox.json`, instead of its own scripts. Ready-made files are no longer stored here, because the recipe can build them. The old files and scripts are in version 2.2.0. The **Strongbox finish** node group is gone, so materials are changed another way. It looks the same
