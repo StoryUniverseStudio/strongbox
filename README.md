@@ -80,7 +80,8 @@ Besides **Strongbox**, there are **Strongbox pine** and **Strongbox rosewood**: 
 - **To open the lid,** rotate the **Lid pivot** empty on X. -105° is fully open. The moving half of each hinge follows.
 - **To lift the hasp,** rotate the **Hasp pivot** empty on X. Try -90°. Lift it before opening the lid.
 - **To move the box,** move the **Strongbox** empty.
-- The size, handles, keyhole cover and bolt are fixed.
+- **To swing a handle or the keyhole cover,** rotate its pivot empty on Y: **Left handle pivot**, **Right handle pivot** or **Cover pivot**.
+- The size and bolt are fixed.
 
 How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/v1.5.1/RECIPES.md).
 
@@ -153,6 +154,7 @@ This model was made with AI assistance, using **Claude Opus 5.6** by [Anthropic]
 
 ## Versions
 
+- **3.2.0:** the handles and keyhole cover can now move in ready-made versions, with their own pivots. In the adjustable file, it looks and works the same as before
 - **3.1.0:** the recipe says where each part comes from. The tooltip of a setting with a fixed set of choices now lists them. Ready-made versions built from it record how far each moving part can go. It looks and works the same as before
 - **3.0.0:** now built from a recipe, `Strongbox.json`, instead of its own scripts. Ready-made files are no longer stored here, because the recipe can build them. The old files and scripts are in version 2.2.0. The **Strongbox finish** node group is gone, so materials are changed another way. It looks the same
 - **2.2.0:** `Strongbox.blend` links to its parts instead of holding copies, so it needs their folders beside it too. Settings can now be changed where it is linked into another file. New **Shown** setting, which hides everything. It looks the same as before
